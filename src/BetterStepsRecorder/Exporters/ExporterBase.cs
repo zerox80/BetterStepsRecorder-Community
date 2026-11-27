@@ -60,9 +60,9 @@ namespace BetterStepsRecorder.Exporters
         private void ReportImageError(Exception ex)
         {
             if (StatusManager.IsInitialized)
-                StatusManager.ShowMessage($"Error saving image: {ex.Message}", true);
+                StatusManager.ShowMessage($"Fehler beim Speichern des Bildes: {ex.Message}", true);
             else
-                MessageBox.Show($"Error saving image: {ex.Message}", "Export Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Fehler beim Speichern des Bildes: {ex.Message}", "Exportfehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace BetterStepsRecorder.Exporters
                 errorMessage += $": {ex.Message}";
             }
 
-                MessageBox.Show(errorMessage, "Export Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(errorMessage, "Exportfehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
         }
 
@@ -102,7 +102,7 @@ namespace BetterStepsRecorder.Exporters
         protected void ShowExportSuccess(string filePath)
         {
             // Use the static StatusManager which will throw an exception if not initialized
-            StatusManager.ShowSuccess($"Successfully exported to: {filePath}");
+            StatusManager.ShowSuccess($"Erfolgreich exportiert: {filePath}");
         }
     }
 }

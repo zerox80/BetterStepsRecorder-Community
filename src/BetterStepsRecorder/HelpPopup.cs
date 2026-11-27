@@ -35,7 +35,7 @@ namespace BetterStepsRecorder
         private string GetVersion()
         {
             var version = Assembly.GetExecutingAssembly().GetName().Version;
-            return version != null ? version.ToString() : "Unknown Version";
+            return version != null ? version.ToString() : "Unbekannte Version";
         }
 
         private void HelpPopup_Load(object sender, EventArgs e)

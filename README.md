@@ -35,11 +35,15 @@ The "Better Steps Recorder" is a modern alternative to the now-deprecated PSR.ex
     - Delete
   - Drag to change step order or position
   - Auto-Generated and editable Step Descriptions
+- User interface in German (menus, dialogs, settings, auto-generated step descriptions and export documents)
 - Export
   - File
+    - PDF (same look as the HTML export incl. screenshots, A4; rendered in the background with Microsoft Edge or Google Chrome)
+    - Word (DOCX) with embedded screenshots
     - HTML
+    - ODT with embedded screenshots (openable in LibreOffice and Word)
     - RTF (openable in word, where you can save in other formats or as PDF)
-    - ODT (openable in word, where you can save in other formats or as PDF)
+    - Markdown
 
 
 

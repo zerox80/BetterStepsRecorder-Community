@@ -37,7 +37,7 @@ namespace BetterStepsRecorder
             StatusManager.Initialize(this);
 
             // Show initial ready message using the global manager
-            StatusManager.ShowMessage("Ready to record steps");
+            StatusManager.ShowMessage("Bereit zur Aufnahme");
         }
 
         private void InitializeTrayIcon()
@@ -54,7 +54,7 @@ namespace BetterStepsRecorder
                 {
                     Hide();
                     notifyIcon.Visible = true;
-                    StatusManager.ShowMessage("Minimized to system tray");
+                    StatusManager.ShowMessage("In den Infobereich minimiert");
                 }
             }
         }

@@ -15,7 +15,7 @@ namespace BetterStepsRecorder
             if (Program.IsRecording)
             {
                 Program.UnHookMouseOperations();
-                ToolStripMenuItem_Recording.Text = "Start Recording";
+                ToolStripMenuItem_Recording.Text = "Aufnahme starten";
                 ToolStripMenuItem_Recording.BackColor = SystemColors.Control;
                 ToolStripMenuItem_Recording.Image = Properties.Resources.RecordTiny;
                 ActivityDelay = DefaultActivityDelay;
@@ -24,7 +24,7 @@ namespace BetterStepsRecorder
             else
             {
                 Program.HookMouseOperations();
-                ToolStripMenuItem_Recording.Text = "Pause Recording";
+                ToolStripMenuItem_Recording.Text = "Aufnahme pausieren";
                 ToolStripMenuItem_Recording.BackColor = Color.IndianRed;
                 ToolStripMenuItem_Recording.Image = Properties.Resources.RecordPauseTiny;
                 ActivityDelay = 15000;
@@ -66,7 +66,7 @@ namespace BetterStepsRecorder
         private void activityTimer_Tick(object? sender, EventArgs e)
         {
             Program.SaveRecordEvents();
-            StatusManager.ShowSuccess($"Data Saved");
+            StatusManager.ShowSuccess("Daten gespeichert");
             activityTimer.Stop();
         }
 

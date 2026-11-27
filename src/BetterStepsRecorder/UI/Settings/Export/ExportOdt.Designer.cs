@@ -50,7 +50,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblNote.Name = "lblNote";
             lblNote.Size = new Size(450, 46);
             lblNote.TabIndex = 0;
-            lblNote.Text = "Choose which metadata to include in the ODT export.\r\nThe step description and screenshot are always included.";
+            lblNote.Text = "Welche Angaben sollen im ODT- und Word-Export (DOCX) erscheinen?\r\nBeschreibung und Screenshot sind immer enthalten.";
             // 
             // lblHeader
             // 
@@ -60,7 +60,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblHeader.Name = "lblHeader";
             lblHeader.Size = new Size(53, 19);
             lblHeader.TabIndex = 1;
-            lblHeader.Text = "Header";
+            lblHeader.Text = "Kopfbereich";
             // 
             // chkSummary
             // 
@@ -69,7 +69,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkSummary.Name = "chkSummary";
             chkSummary.Size = new Size(343, 24);
             chkSummary.TabIndex = 2;
-            chkSummary.Text = "Summary table (Steps / Start / End / Duration)";
+            chkSummary.Text = "Zusammenfassung (Schritte / Beginn / Ende / Dauer)";
             chkSummary.UseVisualStyleBackColor = true;
             // 
             // chkGeneratedDate
@@ -79,7 +79,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkGeneratedDate.Name = "chkGeneratedDate";
             chkGeneratedDate.Size = new Size(137, 24);
             chkGeneratedDate.TabIndex = 3;
-            chkGeneratedDate.Text = "Generated date";
+            chkGeneratedDate.Text = "Erstellungsdatum";
             chkGeneratedDate.UseVisualStyleBackColor = true;
             // 
             // lblPerStep
@@ -90,7 +90,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblPerStep.Name = "lblPerStep";
             lblPerStep.Size = new Size(65, 19);
             lblPerStep.TabIndex = 4;
-            lblPerStep.Text = "Per-Step";
+            lblPerStep.Text = "Pro Schritt";
             // 
             // chkStepTimestamps
             // 
@@ -99,7 +99,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkStepTimestamps.Name = "chkStepTimestamps";
             chkStepTimestamps.Size = new Size(147, 24);
             chkStepTimestamps.TabIndex = 5;
-            chkStepTimestamps.Text = "Step timestamps";
+            chkStepTimestamps.Text = "Uhrzeit der Schritte";
             chkStepTimestamps.UseVisualStyleBackColor = true;
             // 
             // lblDetailTable
@@ -110,7 +110,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblDetailTable.Name = "lblDetailTable";
             lblDetailTable.Size = new Size(88, 19);
             lblDetailTable.TabIndex = 6;
-            lblDetailTable.Text = "Detail Table";
+            lblDetailTable.Text = "Detailtabelle";
             // 
             // chkAction
             // 
@@ -119,7 +119,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkAction.Name = "chkAction";
             chkAction.Size = new Size(75, 24);
             chkAction.TabIndex = 7;
-            chkAction.Text = "Action";
+            chkAction.Text = "Aktion";
             chkAction.UseVisualStyleBackColor = true;
             // 
             // chkApplication
@@ -129,7 +129,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkApplication.Name = "chkApplication";
             chkApplication.Size = new Size(110, 24);
             chkApplication.TabIndex = 8;
-            chkApplication.Text = "Application";
+            chkApplication.Text = "Anwendung";
             chkApplication.UseVisualStyleBackColor = true;
             // 
             // chkWindow
@@ -139,7 +139,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkWindow.Name = "chkWindow";
             chkWindow.Size = new Size(87, 24);
             chkWindow.TabIndex = 9;
-            chkWindow.Text = "Window";
+            chkWindow.Text = "Fenster";
             chkWindow.UseVisualStyleBackColor = true;
             // 
             // chkElement
@@ -159,7 +159,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkElementType.Name = "chkElementType";
             chkElementType.Size = new Size(121, 24);
             chkElementType.TabIndex = 11;
-            chkElementType.Text = "Element Type";
+            chkElementType.Text = "Elementtyp";
             chkElementType.UseVisualStyleBackColor = true;
             // 
             // chkMousePosition
@@ -169,7 +169,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkMousePosition.Name = "chkMousePosition";
             chkMousePosition.Size = new Size(133, 24);
             chkMousePosition.TabIndex = 12;
-            chkMousePosition.Text = "Mouse Position";
+            chkMousePosition.Text = "Mausposition";
             chkMousePosition.UseVisualStyleBackColor = true;
             // 
             // ExportOdt

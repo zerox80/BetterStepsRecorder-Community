@@ -14,14 +14,7 @@ namespace BetterStepsRecorder.Exporters
     /// </summary>
     public class ObsidianExporter : ExporterBase
     {
-        private static string FormatDuration(TimeSpan ts)
-        {
-            if (ts.TotalHours >= 1)
-                return $"{(int)ts.TotalHours}h {ts.Minutes:D2}m {ts.Seconds:D2}s";
-            if (ts.TotalMinutes >= 1)
-                return $"{ts.Minutes}m {ts.Seconds:D2}s";
-            return $"{ts.Seconds}s";
-        }
+        private static string FormatDuration(TimeSpan ts) => GermanText.FormatDuration(ts);
 
         /// <summary>
         /// Exports the current steps recording to an Obsidian vault
@@ -58,8 +51,8 @@ namespace BetterStepsRecorder.Exporters
                 // Validate Obsidian vault
                 if (!IsValidObsidianVault(vaultPath))
                 {
-                    MessageBox.Show("The selected folder is not a valid Obsidian vault. Please select a folder containing a .obsidian directory.", 
-                        "Invalid Obsidian Vault", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Der gewählte Ordner ist kein gültiger Obsidian-Vault. Bitte einen Ordner wählen, der ein .obsidian-Verzeichnis enthält.", 
+                        "Ungültiger Obsidian-Vault", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
 
@@ -83,7 +76,7 @@ namespace BetterStepsRecorder.Exporters
                 }
 
                 int totalSteps = Program._recordEvents.Count;
-                string generated = DateTime.Now.ToString("dd MMM yyyy, HH:mm");
+                string generated = GermanText.FormatDateTime(DateTime.Now);
 
                 // Compute recording start/end/duration from event timestamps
                 DateTime? recordingStart = totalSteps > 0 ? Program._recordEvents[0].CreationTime : (DateTime?)null;
@@ -92,7 +85,7 @@ namespace BetterStepsRecorder.Exporters
                     ? recordingEnd.Value - recordingStart.Value
                     : TimeSpan.Zero;
 
-                string startStr = recordingStart?.ToString("dd MMM yyyy, HH:mm:ss") ?? "—";
+                string startStr = recordingStart.HasValue ? GermanText.FormatDateTimeWithSeconds(recordingStart.Value) : "—";
                 string endStr = recordingEnd?.ToString("HH:mm:ss") ?? "—";
                 string durationStr = totalSteps > 1 ? FormatDuration(totalDuration) : "—";
 
@@ -109,26 +102,26 @@ namespace BetterStepsRecorder.Exporters
                     // Generated date
                     if (cfg.ShowGeneratedDate)
                     {
-                        writer.WriteLine($"*Generated {generated}*");
+                        writer.WriteLine($"*Erstellt am {generated}*");
                         writer.WriteLine();
                     }
 
                     // Summary section
                     if (cfg.ShowSummary)
                     {
-                        writer.WriteLine("## Summary");
+                        writer.WriteLine("## Zusammenfassung");
                         writer.WriteLine();
-                        writer.WriteLine("| Property | Value |");
+                        writer.WriteLine("| Eigenschaft | Wert |");
                         writer.WriteLine("|----------|-------|");
-                        writer.WriteLine($"| Steps | {totalSteps} |");
-                        writer.WriteLine($"| Started | {startStr} |");
-                        writer.WriteLine($"| Finished | {endStr} |");
-                        writer.WriteLine($"| Duration | {durationStr} |");
+                        writer.WriteLine($"| Schritte | {totalSteps} |");
+                        writer.WriteLine($"| Beginn | {startStr} |");
+                        writer.WriteLine($"| Ende | {endStr} |");
+                        writer.WriteLine($"| Gesamtdauer | {durationStr} |");
                         writer.WriteLine();
                     }
 
                     // Steps section
-                    writer.WriteLine("## Steps");
+                    writer.WriteLine("## Schritte");
                     writer.WriteLine();
 
                     // Add each step
@@ -138,7 +131,7 @@ namespace BetterStepsRecorder.Exporters
                         string stepText = recordEvent._StepText ?? string.Empty;
 
                         // Step header
-                        writer.WriteLine($"### Step {recordEvent.Step}");
+                        writer.WriteLine($"### Schritt {recordEvent.Step}");
                         writer.WriteLine();
                         writer.WriteLine($"**{stepText}**");
                         writer.WriteLine();
@@ -164,20 +157,20 @@ namespace BetterStepsRecorder.Exporters
                         // Detail table - only rendered when at least one detail option is on
                         if (!cfg.IsDetailTableEmpty)
                         {
-                            writer.WriteLine("| Detail | Value |");
+                            writer.WriteLine("| Detail | Wert |");
                             writer.WriteLine("|--------|-------|");
                             if (cfg.ShowAction && !string.IsNullOrWhiteSpace(recordEvent.EventType))
-                                writer.WriteLine($"| Action | {recordEvent.EventType} |");
+                                writer.WriteLine($"| Aktion | {GermanText.ActionName(recordEvent.EventType)} |");
                             if (cfg.ShowApplication && !string.IsNullOrWhiteSpace(recordEvent.ApplicationName))
-                                writer.WriteLine($"| Application | {recordEvent.ApplicationName} |");
+                                writer.WriteLine($"| Anwendung | {recordEvent.ApplicationName} |");
                             if (cfg.ShowWindow && !string.IsNullOrWhiteSpace(recordEvent.WindowTitle))
-                                writer.WriteLine($"| Window | {recordEvent.WindowTitle} |");
+                                writer.WriteLine($"| Fenster | {recordEvent.WindowTitle} |");
                             if (cfg.ShowElement && !string.IsNullOrWhiteSpace(recordEvent.ElementName))
                                 writer.WriteLine($"| Element | {recordEvent.ElementName} |");
                             if (cfg.ShowElementType && !string.IsNullOrWhiteSpace(recordEvent.ElementType))
-                                writer.WriteLine($"| Element Type | {recordEvent.ElementType} |");
+                                writer.WriteLine($"| Elementtyp | {GermanText.ControlTypeName(recordEvent.ElementType)} |");
                             if (cfg.ShowMousePosition && (recordEvent.MouseCoordinates.X != 0 || recordEvent.MouseCoordinates.Y != 0))
-                                writer.WriteLine($"| Mouse Position | {recordEvent.MouseCoordinates.X}, {recordEvent.MouseCoordinates.Y} |");
+                                writer.WriteLine($"| Mausposition | {recordEvent.MouseCoordinates.X}, {recordEvent.MouseCoordinates.Y} |");
                             writer.WriteLine();
                         }
 
@@ -215,7 +208,7 @@ namespace BetterStepsRecorder.Exporters
                     writer.WriteLine();
                     writer.WriteLine("---");
                     writer.WriteLine();
-                    writer.WriteLine("*Generated with [Better Steps Recorder](https://github.com/Mentaleak/BetterStepsRecorder)*");
+                    writer.WriteLine("*Erstellt mit [Better Steps Recorder](https://github.com/Mentaleak/BetterStepsRecorder)*");
 
                 }
 
@@ -224,7 +217,7 @@ namespace BetterStepsRecorder.Exporters
             }
             catch (Exception ex)
             {
-                ShowExportError("Error exporting to Obsidian vault", ex);
+                ShowExportError("Fehler beim Export in den Obsidian-Vault", ex);
                 return false;
             }
         }

@@ -45,7 +45,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblNote.Name = "lblNote";
             lblNote.Size = new Size(450, 32);
             lblNote.TabIndex = 0;
-            lblNote.Text = "General application settings:";
+            lblNote.Text = "Allgemeine Programmeinstellungen:";
             // 
             // lblRecording
             // 
@@ -55,7 +55,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblRecording.Name = "lblRecording";
             lblRecording.Size = new Size(75, 19);
             lblRecording.TabIndex = 1;
-            lblRecording.Text = "Recording";
+            lblRecording.Text = "Aufnahme";
             // 
             // grpMinimizeBehavior
             // 
@@ -67,7 +67,7 @@ namespace BetterStepsRecorder.UI.Settings
             grpMinimizeBehavior.Size = new Size(400, 120);
             grpMinimizeBehavior.TabIndex = 2;
             grpMinimizeBehavior.TabStop = false;
-            grpMinimizeBehavior.Text = "When starting recording:";
+            grpMinimizeBehavior.Text = "Beim Starten der Aufnahme:";
             // 
             // rbDoNotMinimize
             // 
@@ -76,7 +76,7 @@ namespace BetterStepsRecorder.UI.Settings
             rbDoNotMinimize.Name = "rbDoNotMinimize";
             rbDoNotMinimize.Size = new Size(130, 24);
             rbDoNotMinimize.TabIndex = 0;
-            rbDoNotMinimize.Text = "Do not minimize";
+            rbDoNotMinimize.Text = "Nicht minimieren";
             rbDoNotMinimize.UseVisualStyleBackColor = true;
             rbDoNotMinimize.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -89,7 +89,7 @@ namespace BetterStepsRecorder.UI.Settings
             rbMinimizeToTaskbar.Size = new Size(160, 24);
             rbMinimizeToTaskbar.TabIndex = 1;
             rbMinimizeToTaskbar.TabStop = true;
-            rbMinimizeToTaskbar.Text = "Minimize to taskbar";
+            rbMinimizeToTaskbar.Text = "In die Taskleiste minimieren";
             rbMinimizeToTaskbar.UseVisualStyleBackColor = true;
             rbMinimizeToTaskbar.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -100,7 +100,7 @@ namespace BetterStepsRecorder.UI.Settings
             rbMinimizeToSystemTray.Name = "rbMinimizeToSystemTray";
             rbMinimizeToSystemTray.Size = new Size(195, 24);
             rbMinimizeToSystemTray.TabIndex = 2;
-            rbMinimizeToSystemTray.Text = "Minimize to system tray";
+            rbMinimizeToSystemTray.Text = "In den Infobereich (neben der Uhr) minimieren";
             rbMinimizeToSystemTray.UseVisualStyleBackColor = true;
             rbMinimizeToSystemTray.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -111,7 +111,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkAllowRecordSelf.Name = "chkAllowRecordSelf";
             chkAllowRecordSelf.Size = new Size(200, 24);
             chkAllowRecordSelf.TabIndex = 3;
-            chkAllowRecordSelf.Text = "Allow recording BSR itself";
+            chkAllowRecordSelf.Text = "Klicks im Better Steps Recorder selbst mit aufnehmen";
             chkAllowRecordSelf.UseVisualStyleBackColor = true;
             chkAllowRecordSelf.CheckedChanged += Checkbox_CheckedChanged;
             // 

@@ -41,7 +41,7 @@
             label1.Name = "label1";
             label1.Size = new Size(401, 20);
             label1.TabIndex = 0;
-            label1.Text = "Choose how clicks are highlighted on captured screenshots:";
+            label1.Text = "So werden Klicks auf den Screenshots markiert:";
             // 
             // rdoArrow
             // 
@@ -52,7 +52,7 @@
             rdoArrow.TabIndex = 1;
             rdoArrow.TabStop = true;
             rdoArrow.Tag = ClickIndicatorStyle.Arrow;
-            rdoArrow.Text = "Arrow  — long pointer arrow (original style)";
+            rdoArrow.Text = "Pfeil  — langer Zeigerpfeil (ursprünglicher Stil)";
             rdoArrow.UseVisualStyleBackColor = true;
             rdoArrow.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -65,7 +65,7 @@
             rdoCircle.TabIndex = 2;
             rdoCircle.TabStop = true;
             rdoCircle.Tag = ClickIndicatorStyle.Circle;
-            rdoCircle.Text = "Circle  — highlighted ring around the click point";
+            rdoCircle.Text = "Kreis  — farbiger Ring um die Klickstelle";
             rdoCircle.UseVisualStyleBackColor = true;
             rdoCircle.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -78,7 +78,7 @@
             rdoCursor.TabIndex = 3;
             rdoCursor.TabStop = true;
             rdoCursor.Tag = ClickIndicatorStyle.Cursor;
-            rdoCursor.Text = "Cursor  — mouse pointer shape at the click point";
+            rdoCursor.Text = "Mauszeiger  — Zeigersymbol an der Klickstelle";
             rdoCursor.UseVisualStyleBackColor = true;
             rdoCursor.CheckedChanged += RadioButton_CheckedChanged;
             // 

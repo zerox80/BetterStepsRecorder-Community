@@ -27,7 +27,7 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
 
         private void InitializeComponents()
         {
-            this.Text = "Select Folder in Obsidian Vault";
+            this.Text = "Ordner im Obsidian-Vault auswählen";
             this.Size = new Size(500, 400);
             this.StartPosition = FormStartPosition.CenterParent;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -64,7 +64,7 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
 
             cancelButton = new Button
             {
-                Text = "Cancel",
+                Text = "Abbrechen",
                 DialogResult = DialogResult.Cancel,
                 Location = new Point(397, 327),
                 Size = new Size(75, 23)
@@ -73,7 +73,7 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
 
             newFolderButton = new Button
             {
-                Text = "New Folder",
+                Text = "Neuer Ordner",
                 Location = new Point(12, 327),
                 Size = new Size(100, 23)
             };
@@ -149,7 +149,7 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
                     if (hasVisibleSubdirs)
                     {
                         // Add a dummy node to show the expand icon
-                        dirNode.Nodes.Add(new TreeNode("Loading...") { Tag = "dummy" });
+                        dirNode.Nodes.Add(new TreeNode("Wird geladen …") { Tag = "dummy" });
                     }
                 }
             }
@@ -159,7 +159,7 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error accessing directory: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Fehler beim Zugriff auf den Ordner: {ex.Message}", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -190,16 +190,16 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
             {
                 prompt.Width = 300;
                 prompt.Height = 150;
-                prompt.Text = "New Folder";
+                prompt.Text = "Neuer Ordner";
                 prompt.StartPosition = FormStartPosition.CenterParent;
                 prompt.FormBorderStyle = FormBorderStyle.FixedDialog;
                 prompt.MaximizeBox = false;
                 prompt.MinimizeBox = false;
 
-                Label textLabel = new Label() { Left = 20, Top = 20, Width = 260, Text = "Enter folder name:" };
+                Label textLabel = new Label() { Left = 20, Top = 20, Width = 260, Text = "Ordnername eingeben:" };
                 TextBox textBox = new TextBox() { Left = 20, Top = 50, Width = 260 };
                 Button confirmation = new Button() { Text = "OK", Left = 120, Width = 75, Top = 80 };
-                Button cancel = new Button() { Text = "Cancel", Left = 205, Width = 75, Top = 80 };
+                Button cancel = new Button() { Text = "Abbrechen", Left = 205, Width = 75, Top = 80 };
 
                 confirmation.Click += (s, ev) => { prompt.DialogResult = DialogResult.OK; prompt.Close(); };
                 cancel.Click += (s, ev) => { prompt.DialogResult = DialogResult.Cancel; prompt.Close(); };
@@ -218,8 +218,8 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
                         // Don't allow creating folders that start with a dot
                         if (textBox.Text.StartsWith("."))
                         {
-                            MessageBox.Show("Folder names starting with a dot (.) are reserved for system use.", 
-                                "Invalid Folder Name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show("Ordnernamen, die mit einem Punkt (.) beginnen, sind für das System reserviert.", 
+                                "Ungültiger Ordnername", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             return;
                         }
                         
@@ -244,7 +244,7 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"Error creating folder: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show($"Fehler beim Anlegen des Ordners: {ex.Message}", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }

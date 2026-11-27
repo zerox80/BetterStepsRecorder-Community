@@ -43,7 +43,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblNote.Name = "lblNote";
             lblNote.Size = new Size(368, 20);
             lblNote.TabIndex = 0;
-            lblNote.Text = "Choose how screenshots are captured for click actions:";
+            lblNote.Text = "Welcher Bereich wird bei einem Klick aufgenommen?";
             // 
             // rdoCropped
             // 
@@ -54,7 +54,7 @@ namespace BetterStepsRecorder.UI.Settings
             rdoCropped.TabIndex = 1;
             rdoCropped.TabStop = true;
             rdoCropped.Tag = ClickScreenshotMode.Cropped;
-            rdoCropped.Text = "Cropped  — tight crop around the click point";
+            rdoCropped.Text = "Ausschnitt  — enger Bereich um die Klickstelle";
             rdoCropped.UseVisualStyleBackColor = true;
             rdoCropped.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -67,7 +67,7 @@ namespace BetterStepsRecorder.UI.Settings
             rdoActiveWindow.TabIndex = 2;
             rdoActiveWindow.TabStop = true;
             rdoActiveWindow.Tag = ClickScreenshotMode.ActiveWindow;
-            rdoActiveWindow.Text = "Active window  — window containing the click";
+            rdoActiveWindow.Text = "Aktives Fenster  — Fenster, in das geklickt wurde";
             rdoActiveWindow.UseVisualStyleBackColor = true;
             rdoActiveWindow.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -80,7 +80,7 @@ namespace BetterStepsRecorder.UI.Settings
             rdoActiveScreen.TabIndex = 3;
             rdoActiveScreen.TabStop = true;
             rdoActiveScreen.Tag = ClickScreenshotMode.ActiveScreen;
-            rdoActiveScreen.Text = "Active screen  — screen containing the click";
+            rdoActiveScreen.Text = "Aktiver Bildschirm  — Bildschirm mit der Klickstelle";
             rdoActiveScreen.UseVisualStyleBackColor = true;
             rdoActiveScreen.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -93,7 +93,7 @@ namespace BetterStepsRecorder.UI.Settings
             rdoAllScreens.TabIndex = 4;
             rdoAllScreens.TabStop = true;
             rdoAllScreens.Tag = ClickScreenshotMode.AllScreens;
-            rdoAllScreens.Text = "All screens  — entire virtual desktop captured";
+            rdoAllScreens.Text = "Alle Bildschirme  — gesamter Desktop";
             rdoAllScreens.UseVisualStyleBackColor = true;
             rdoAllScreens.CheckedChanged += RadioButton_CheckedChanged;
             // 

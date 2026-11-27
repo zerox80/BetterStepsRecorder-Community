@@ -235,7 +235,7 @@ namespace BetterStepsRecorder
                     else
                     {
                         // Handle the case where the event is not found, if necessary
-                        MessageBox.Show("One or more selected events were not found in the record events list.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show("Mindestens einer der ausgewählten Schritte wurde in der Aufzeichnung nicht gefunden.", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                 }
 

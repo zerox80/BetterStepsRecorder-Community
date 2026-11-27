@@ -12,48 +12,48 @@ namespace BetterStepsRecorder
 {
     public class RecordEvent
     {
-        public Guid ID { get; set; } = Guid.NewGuid();
+        [Category("Schritt")] [DisplayName("ID")] public Guid ID { get; set; } = Guid.NewGuid();
         private DateTime _CreationTime = DateTime.Now;
 
         [TypeConverter(typeof(DateTimeWithSecondsConverter))]
-        public DateTime CreationTime 
+        [Category("Schritt")] [DisplayName("Zeitpunkt")] public DateTime CreationTime 
         {
             get { return _CreationTime; }
             set { _CreationTime = value; }
         }
         
-        public string? WindowTitle { get; set; }
-        public string? ApplicationName { get; set; }
-        public WindowHelper.RECT WindowCoordinates { get; set; }
-        public WindowHelper.Size WindowSize { get; set; }
-        public WindowHelper.RECT UICoordinates { get; set; }
-        public WindowHelper.Size UISize { get; set; }
-        public int Step { get; set; }
+        [Category("Schritt")] [DisplayName("Fenstertitel")] public string? WindowTitle { get; set; }
+        [Category("Schritt")] [DisplayName("Anwendung")] public string? ApplicationName { get; set; }
+        [Category("Schritt")] [DisplayName("Fensterposition")] public WindowHelper.RECT WindowCoordinates { get; set; }
+        [Category("Schritt")] [DisplayName("Fenstergröße")] public WindowHelper.Size WindowSize { get; set; }
+        [Category("Schritt")] [DisplayName("Elementposition")] public WindowHelper.RECT UICoordinates { get; set; }
+        [Category("Schritt")] [DisplayName("Elementgröße")] public WindowHelper.Size UISize { get; set; }
+        [Category("Schritt")] [DisplayName("Schrittnummer")] public int Step { get; set; }
         
         [JsonIgnore] 
-        public AutomationElement? UIElement { get; set; }
+        [Category("Schritt")] [DisplayName("UI-Element")] public AutomationElement? UIElement { get; set; }
         
-        public WindowHelper.POINT MouseCoordinates { get; set; }
-        public WindowHelper.POINT? DragStartCoordinates { get; set; }
-        public WindowHelper.POINT? DragEndCoordinates { get; set; }
-        public string? EventType { get; set; }
-        public string? Screenshotb64 { get; set; }
+        [Category("Schritt")] [DisplayName("Mausposition")] public WindowHelper.POINT MouseCoordinates { get; set; }
+        [Category("Schritt")] [DisplayName("Ziehen von")] public WindowHelper.POINT? DragStartCoordinates { get; set; }
+        [Category("Schritt")] [DisplayName("Ziehen nach")] public WindowHelper.POINT? DragEndCoordinates { get; set; }
+        [Category("Schritt")] [DisplayName("Aktion")] public string? EventType { get; set; }
+        [Category("Schritt")] [DisplayName("Screenshot (Base64)")] public string? Screenshotb64 { get; set; }
 
-        public string? _StepText { get; set; }
+        [Category("Schritt")] [DisplayName("Schrittbeschreibung")] public string? _StepText { get; set; }
 
         /// <summary>
         /// Path to the spooled PNG on disk. When set, Screenshotb64 is null and the image
         /// is read from this path on demand instead of being held in RAM.
         /// </summary>
         [JsonIgnore]
-        public string? ScreenshotSpoolPath { get; set; }
+        [Category("Schritt")] [DisplayName("Screenshot-Zwischenspeicher")] public string? ScreenshotSpoolPath { get; set; }
 
         /// <summary>True when a screenshot is available either in RAM or via a spool file on disk.</summary>
         [JsonIgnore]
-        public bool HasScreenshot => !string.IsNullOrEmpty(Screenshotb64) || !string.IsNullOrEmpty(ScreenshotSpoolPath);
+        [Category("Schritt")] [DisplayName("Screenshot vorhanden")] public bool HasScreenshot => !string.IsNullOrEmpty(Screenshotb64) || !string.IsNullOrEmpty(ScreenshotSpoolPath);
 
         /// <summary>Returns the first 8 hex characters of the ID for use in filenames.</summary>
-        public string ShortId => ID.ToString("N")[..8];
+        [Category("Schritt")] [DisplayName("Kurz-ID")] public string ShortId => ID.ToString("N")[..8];
 
         public override string ToString()
         {
@@ -61,8 +61,8 @@ namespace BetterStepsRecorder
             return $"{Step}: {_StepText}";
         }
 
-        public string? ElementName { get; set; }
-        public string? ElementType { get; set; }
+        [Category("Schritt")] [DisplayName("Elementname")] public string? ElementName { get; set; }
+        [Category("Schritt")] [DisplayName("Elementtyp")] public string? ElementType { get; set; }
         
         // Helper methods to get element properties using FlaUI
         public static string? GetDetailedElementDescription(AutomationElement element)
