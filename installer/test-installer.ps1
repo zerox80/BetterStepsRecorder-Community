@@ -35,12 +35,13 @@ $IsCI        = [bool]$env:GITHUB_ACTIONS
 
 $SetupPath = (Resolve-Path $SetupPath).Path
 $failures  = New-Object System.Collections.Generic.List[string]
+$passed    = New-Object System.Collections.Generic.List[string]
 
 function Report([string]$Name, [bool]$Ok, [string]$Detail = '') {
     $text = if ($Detail) { "$Name – $Detail" } else { $Name }
     if ($Ok) {
         Write-Host "[OK]     $text" -ForegroundColor Green
-        if ($IsCI) { Write-Host "::notice title=Installer-Test OK::$text" }
+        $passed.Add($Name)
     } else {
         Write-Host "[FEHLER] $text" -ForegroundColor Red
         $failures.Add($Name)
@@ -200,6 +201,10 @@ if ($ScreenshotDir) {
 Remove-Item $sample -Force -ErrorAction SilentlyContinue
 
 Write-Host ''
+if ($IsCI -and $passed.Count -gt 0) {
+    # Eine Zusammenfassung statt vieler Einzelmeldungen (GitHub zeigt nur 10 Hinweise pro Schritt)
+    Write-Host "::notice title=Installer-Test $($passed.Count) von $($passed.Count + $failures.Count) bestanden::$($passed -join ' ✓ ')"
+}
 if ($failures.Count -gt 0) {
     Write-Host "Installer-Test: $($failures.Count) Fehler: $($failures -join ', ')" -ForegroundColor Red
     exit 1
