@@ -25,22 +25,22 @@ namespace Better_Steps_Recorder
         // Example of how to use the status strip in various operations
         private void ShowRecordingStarted()
         {
-            _statusManager.ShowMessage("Recording started");
+            _statusManager.ShowMessage("Aufnahme gestartet");
         }
         
         private void ShowRecordingStopped()
         {
-            _statusManager.ShowMessage("Recording stopped");
+            _statusManager.ShowMessage("Aufnahme beendet");
         }
         
         private void ShowSaveSuccess(string filePath)
         {
-            _statusManager.ShowSuccess($"File saved successfully to: {filePath}");
+            _statusManager.ShowSuccess($"Datei erfolgreich gespeichert: {filePath}");
         }
         
         private void ShowExportSuccess(string format, string filePath)
         {
-            _statusManager.ShowSuccess($"Successfully exported to {format}: {filePath}");
+            _statusManager.ShowSuccess($"Erfolgreich als {format} exportiert: {filePath}");
         }
         
         private void ShowError(string errorMessage)

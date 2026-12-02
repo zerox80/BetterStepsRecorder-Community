@@ -10,9 +10,9 @@ namespace BetterStepsRecorder.UI.Settings
             InitializeComponent();
             
             // Populate fallback mode combo box
-            cmbFallbackMode.Items.Add("Cropped");
-            cmbFallbackMode.Items.Add("Active screen");
-            cmbFallbackMode.Items.Add("All screens");
+            cmbFallbackMode.Items.Add("Ausschnitt");
+            cmbFallbackMode.Items.Add("Aktiver Bildschirm");
+            cmbFallbackMode.Items.Add("Alle Bildschirme");
             
             LoadSettings();
             

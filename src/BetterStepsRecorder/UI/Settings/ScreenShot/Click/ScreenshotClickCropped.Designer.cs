@@ -42,7 +42,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblNote.Name = "lblNote";
             lblNote.Size = new Size(380, 20);
             lblNote.TabIndex = 0;
-            lblNote.Text = "Configure padding around the click point for cropped screenshots:";
+            lblNote.Text = "Rand um die Klickstelle bei Ausschnitt-Screenshots:";
             // 
             // lblPadding
             // 
@@ -51,7 +51,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblPadding.Name = "lblPadding";
             lblPadding.Size = new Size(95, 20);
             lblPadding.TabIndex = 1;
-            lblPadding.Text = "Padding (px):";
+            lblPadding.Text = "Rand (px):";
             // 
             // nudPadding
             // 

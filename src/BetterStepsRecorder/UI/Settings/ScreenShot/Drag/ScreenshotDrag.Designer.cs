@@ -43,7 +43,7 @@
             lblNote.Name = "lblNote";
             lblNote.Size = new Size(370, 20);
             lblNote.TabIndex = 0;
-            lblNote.Text = "Choose how screenshots are captured for drag actions:";
+            lblNote.Text = "Welcher Bereich wird beim Ziehen aufgenommen?";
             // 
             // rdoCropped
             // 
@@ -54,7 +54,7 @@
             rdoCropped.TabIndex = 1;
             rdoCropped.TabStop = true;
             rdoCropped.Tag = DragScreenshotMode.Cropped;
-            rdoCropped.Text = "Cropped  — tight crop around the drag path";
+            rdoCropped.Text = "Ausschnitt  — enger Bereich um den Ziehweg";
             rdoCropped.UseVisualStyleBackColor = true;
             rdoCropped.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -67,7 +67,7 @@
             rdoActiveWindow.TabIndex = 2;
             rdoActiveWindow.TabStop = true;
             rdoActiveWindow.Tag = DragScreenshotMode.ActiveWindow;
-            rdoActiveWindow.Text = "Active window  — window containing the drag";
+            rdoActiveWindow.Text = "Aktives Fenster  — Fenster, in dem gezogen wurde";
             rdoActiveWindow.UseVisualStyleBackColor = true;
             rdoActiveWindow.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -80,7 +80,7 @@
             rdoActiveScreen.TabIndex = 3;
             rdoActiveScreen.TabStop = true;
             rdoActiveScreen.Tag = DragScreenshotMode.ActiveScreen;
-            rdoActiveScreen.Text = "Active screen  — screen containing the drag";
+            rdoActiveScreen.Text = "Aktiver Bildschirm  — Bildschirm mit dem Ziehweg";
             rdoActiveScreen.UseVisualStyleBackColor = true;
             rdoActiveScreen.CheckedChanged += RadioButton_CheckedChanged;
             // 
@@ -93,7 +93,7 @@
             rdoAllScreens.TabIndex = 4;
             rdoAllScreens.TabStop = true;
             rdoAllScreens.Tag = DragScreenshotMode.AllScreens;
-            rdoAllScreens.Text = "All screens  — entire virtual desktop captured";
+            rdoAllScreens.Text = "Alle Bildschirme  — gesamter Desktop";
             rdoAllScreens.UseVisualStyleBackColor = true;
             rdoAllScreens.CheckedChanged += RadioButton_CheckedChanged;
             // 

@@ -707,8 +707,8 @@ namespace BetterStepsRecorder.UI.Settings
         private void button_settings_default_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
-                "This will reset all settings to their default values.\n\nAll custom settings will be lost. Do you want to continue?",
-                "Reset to Defaults",
+                "Alle Einstellungen werden auf die Standardwerte zurückgesetzt.\n\nEigene Anpassungen gehen dabei verloren. Möchten Sie fortfahren?",
+                "Auf Standardwerte zurücksetzen",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning,
                 MessageBoxDefaultButton.Button2);
@@ -742,8 +742,8 @@ namespace BetterStepsRecorder.UI.Settings
                 UpdateNodeStates();
 
                 MessageBox.Show(
-                    "All settings have been reset to their default values.",
-                    "Reset Complete",
+                    "Alle Einstellungen wurden auf die Standardwerte zurückgesetzt.",
+                    "Zurücksetzen abgeschlossen",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
@@ -753,10 +753,10 @@ namespace BetterStepsRecorder.UI.Settings
         {
             using var dlg = new SaveFileDialog
             {
-                Filter = "JSON Files (*.json)|*.json|All Files (*.*)|*.*",
+                Filter = "JSON-Dateien (*.json)|*.json|Alle Dateien (*.*)|*.*",
                 DefaultExt = "json",
                 FileName = "bsrsettings.json",
-                Title = "Export Settings"
+                Title = "Einstellungen exportieren"
             };
 
             if (dlg.ShowDialog(this) == DialogResult.OK)
@@ -764,16 +764,16 @@ namespace BetterStepsRecorder.UI.Settings
                 if (BSRSettings.Current.Export(dlg.FileName))
                 {
                     MessageBox.Show(
-                        $"Settings exported successfully to:\n{dlg.FileName}",
-                        "Export Complete",
+                        $"Einstellungen erfolgreich exportiert nach:\n{dlg.FileName}",
+                        "Export abgeschlossen",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
                 }
                 else
                 {
                     MessageBox.Show(
-                        "Failed to export settings. Please check file permissions and try again.",
-                        "Export Failed",
+                        "Die Einstellungen konnten nicht exportiert werden. Bitte Schreibrechte prüfen und erneut versuchen.",
+                        "Export fehlgeschlagen",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                 }
@@ -783,8 +783,8 @@ namespace BetterStepsRecorder.UI.Settings
         private void button_settings_import_Click(object sender, EventArgs e)
         {
             DialogResult confirmResult = MessageBox.Show(
-                "This will overwrite all current settings with values from the imported file.\n\nAll current settings will be lost. Do you want to continue?",
-                "Import Settings",
+                "Alle aktuellen Einstellungen werden mit den Werten aus der Datei überschrieben.\n\nDie aktuellen Einstellungen gehen dabei verloren. Möchten Sie fortfahren?",
+                "Einstellungen importieren",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning,
                 MessageBoxDefaultButton.Button2);
@@ -793,9 +793,9 @@ namespace BetterStepsRecorder.UI.Settings
 
             using var dlg = new OpenFileDialog
             {
-                Filter = "JSON Files (*.json)|*.json|All Files (*.*)|*.*",
+                Filter = "JSON-Dateien (*.json)|*.json|Alle Dateien (*.*)|*.*",
                 DefaultExt = "json",
-                Title = "Import Settings"
+                Title = "Einstellungen importieren"
             };
 
             if (dlg.ShowDialog(this) == DialogResult.OK)
@@ -826,16 +826,16 @@ namespace BetterStepsRecorder.UI.Settings
                     UpdateNodeStates();
 
                     MessageBox.Show(
-                        "Settings imported successfully.",
-                        "Import Complete",
+                        "Einstellungen erfolgreich importiert.",
+                        "Import abgeschlossen",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
                 }
                 else
                 {
                     MessageBox.Show(
-                        "Failed to import settings. The file may be invalid or corrupted.",
-                        "Import Failed",
+                        "Die Einstellungen konnten nicht importiert werden. Die Datei ist möglicherweise ungültig oder beschädigt.",
+                        "Import fehlgeschlagen",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                 }

@@ -247,9 +247,9 @@ namespace BetterStepsRecorder
                                         catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Could not read element ControlType: {ex.Message}"); }
                                     }
 
-                                    string stepText = $"In {app}, Drag from ({ds.X},{ds.Y}) to ({de.X},{de.Y})";
+                                    string stepText = GermanText.DragStepText(app, ds.X, ds.Y, de.X, de.Y);
                                     if (!string.IsNullOrEmpty(elementName))
-                                        stepText = $"In {app}, Drag to {elementType} {elementName}";
+                                        stepText = GermanText.DragStepText(app, elementType, elementName);
 
                                     RecordEvent recordEvent;
                                     lock (_recordEventsLock)
@@ -268,7 +268,7 @@ namespace BetterStepsRecorder
                                             MouseCoordinates  = new POINT { X = de.X, Y = de.Y },
                                             DragStartCoordinates = new POINT { X = ds.X, Y = ds.Y },
                                             DragEndCoordinates   = new POINT { X = de.X, Y = de.Y },
-                                            EventType         = "Drag",
+                                            EventType         = GermanText.DragId,
                                             _StepText         = stepText,
                                             Step              = _recordEvents.Count + 1
                                         };
@@ -316,7 +316,7 @@ namespace BetterStepsRecorder
                                 // ── Plain left click — same as the original WM_LBUTTONDOWN path ──
                                 string? windowTitle     = GetTopLevelWindowTitle(hwnd);
                                 string? applicationName = GetApplicationName(hwnd);
-                                string  clickType       = "Left Click";
+                                string  clickType       = GermanText.LeftClickId;
 
                                 GetWindowRect(hwnd, out RECT UIrect);
                                 RECT rect         = GetTopLevelWindowRect(hwnd);
@@ -412,7 +412,7 @@ namespace BetterStepsRecorder
                                             ElementType        = elementType,
                                             MouseCoordinates   = new POINT { X = cp.X, Y = cp.Y },
                                             EventType          = ct,
-                                            _StepText          = $"In {appName}, {ct} on {elementType} {elementName}",
+                                            _StepText          = GermanText.ClickStepText(appName, ct, elementType, elementName),
                                             Step               = _recordEvents.Count + 1
                                         };
                                         _recordEvents.Add(recordEvent);
@@ -473,7 +473,7 @@ namespace BetterStepsRecorder
                         {
                             string? windowTitle     = GetTopLevelWindowTitle(hwnd);
                             string? applicationName = GetApplicationName(hwnd);
-                            string  clickType       = "Right Click";
+                            string  clickType       = GermanText.RightClickId;
 
                             GetWindowRect(hwnd, out RECT UIrect);
                             RECT rect         = GetTopLevelWindowRect(hwnd);
@@ -536,7 +536,7 @@ namespace BetterStepsRecorder
                                         ElementType        = elementType,
                                         MouseCoordinates   = new POINT { X = cp.X, Y = cp.Y },
                                         EventType          = ct,
-                                        _StepText          = $"In {appName}, {ct} on {elementType} {elementName}",
+                                        _StepText          = GermanText.ClickStepText(appName, ct, elementType, elementName),
                                         Step               = _recordEvents.Count + 1
                                     };
                                     _recordEvents.Add(recordEvent);

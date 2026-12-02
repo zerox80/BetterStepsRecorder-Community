@@ -33,20 +33,20 @@
         /// </summary>
         private void InitializeComponent()
         {
-            TreeNode treeNode1 = new TreeNode("General");
-            TreeNode treeNode2 = new TreeNode("Style");
-            TreeNode treeNode3 = new TreeNode("Color");
-            TreeNode treeNode4 = new TreeNode("Indicator", new TreeNode[] { treeNode2, treeNode3 });
-            TreeNode treeNode5 = new TreeNode("Cropped");
-            TreeNode treeNode6 = new TreeNode("Click", new TreeNode[] { treeNode5 });
-            TreeNode treeNode7 = new TreeNode("Cropped");
-            TreeNode treeNode8 = new TreeNode("Fallback");
-            TreeNode treeNode9 = new TreeNode("Drag", new TreeNode[] { treeNode7, treeNode8 });
+            TreeNode treeNode1 = new TreeNode("Allgemein");
+            TreeNode treeNode2 = new TreeNode("Stil");
+            TreeNode treeNode3 = new TreeNode("Farbe");
+            TreeNode treeNode4 = new TreeNode("Klickmarkierung", new TreeNode[] { treeNode2, treeNode3 });
+            TreeNode treeNode5 = new TreeNode("Ausschnitt");
+            TreeNode treeNode6 = new TreeNode("Klick", new TreeNode[] { treeNode5 });
+            TreeNode treeNode7 = new TreeNode("Ausschnitt");
+            TreeNode treeNode8 = new TreeNode("Ersatzmodus");
+            TreeNode treeNode9 = new TreeNode("Ziehen", new TreeNode[] { treeNode7, treeNode8 });
             TreeNode treeNode10 = new TreeNode("Screenshot", new TreeNode[] { treeNode6, treeNode9 });
-            TreeNode treeNode11 = new TreeNode("HTML");
+            TreeNode treeNode11 = new TreeNode("HTML / PDF");
             TreeNode treeNode12 = new TreeNode("Markdown");
             TreeNode treeNode13 = new TreeNode("RTF");
-            TreeNode treeNode14 = new TreeNode("ODT");
+            TreeNode treeNode14 = new TreeNode("ODT / Word");
             TreeNode treeNode15 = new TreeNode("Obsidian");
             TreeNode treeNode16 = new TreeNode("Export", new TreeNode[] { treeNode11, treeNode12, treeNode13, treeNode14, treeNode15 });
             treeView_Settings = new TreeView();
@@ -63,33 +63,33 @@
             treeView_Settings.Location = new Point(12, 45);
             treeView_Settings.Name = "treeView_Settings";
             treeNode1.Name = "Settings_General";
-            treeNode1.Text = "General";
+            treeNode1.Text = "Allgemein";
             treeNode2.Name = "Settings_IndicatorStyle";
-            treeNode2.Text = "Style";
+            treeNode2.Text = "Stil";
             treeNode3.Name = "Settings_IndicatorColor";
-            treeNode3.Text = "Color";
+            treeNode3.Text = "Farbe";
             treeNode4.Name = "Settings_Indicator";
-            treeNode4.Text = "Indicator";
+            treeNode4.Text = "Klickmarkierung";
             treeNode5.Name = "Settings_ScreenshotClickCropped";
-            treeNode5.Text = "Cropped";
+            treeNode5.Text = "Ausschnitt";
             treeNode6.Name = "Settings_ScreenshotClick";
-            treeNode6.Text = "Click";
+            treeNode6.Text = "Klick";
             treeNode7.Name = "Settings_ScreenshotDragCropped";
-            treeNode7.Text = "Cropped";
+            treeNode7.Text = "Ausschnitt";
             treeNode8.Name = "Settings_ScreenshotDragFallback";
-            treeNode8.Text = "Fallback";
+            treeNode8.Text = "Ersatzmodus";
             treeNode9.Name = "Settings_ScreenshotDrag";
-            treeNode9.Text = "Drag";
+            treeNode9.Text = "Ziehen";
             treeNode10.Name = "Settings_ScreenShots";
             treeNode10.Text = "Screenshot";
             treeNode11.Name = "Settings_ExportHtml";
-            treeNode11.Text = "HTML";
+            treeNode11.Text = "HTML / PDF";
             treeNode12.Name = "Settings_ExportMarkdown";
             treeNode12.Text = "Markdown";
             treeNode13.Name = "Settings_ExportRtf";
             treeNode13.Text = "RTF";
             treeNode14.Name = "Settings_ExportOdt";
-            treeNode14.Text = "ODT";
+            treeNode14.Text = "ODT / Word";
             treeNode15.Name = "Settings_ExportObsidian";
             treeNode15.Text = "Obsidian";
             treeNode16.Name = "Settings_Export";
@@ -102,7 +102,7 @@
             // 
             textBox_SearchSettings.Location = new Point(12, 12);
             textBox_SearchSettings.Name = "textBox_SearchSettings";
-            textBox_SearchSettings.PlaceholderText = "Search Settings";
+            textBox_SearchSettings.PlaceholderText = "Einstellungen durchsuchen";
             textBox_SearchSettings.Size = new Size(244, 27);
             textBox_SearchSettings.TabIndex = 1;
             // 
@@ -119,7 +119,7 @@
             button_settings_default.Name = "button_settings_default";
             button_settings_default.Size = new Size(75, 33);
             button_settings_default.TabIndex = 3;
-            button_settings_default.Text = "Defaults";
+            button_settings_default.Text = "Standard";
             button_settings_default.UseVisualStyleBackColor = true;
             button_settings_default.Click += button_settings_default_Click;
             // 
@@ -159,7 +159,7 @@
             MinimizeBox = false;
             Name = "Settings";
             ShowIcon = false;
-            Text = "Settings";
+            Text = "Einstellungen";
             ResumeLayout(false);
             PerformLayout();
         }

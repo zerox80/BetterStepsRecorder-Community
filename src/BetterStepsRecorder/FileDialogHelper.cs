@@ -17,8 +17,8 @@ namespace BetterStepsRecorder
             {
                 string timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
 
-                saveFileDialog.Filter = "Better Step Recorder Files|*.BSR";
-                saveFileDialog.Title = "Save Better Step Recorder Filer";
+                saveFileDialog.Filter = "Better-Steps-Recorder-Dateien (*.BSR)|*.BSR";
+                saveFileDialog.Title = "Better-Steps-Recorder-Datei speichern";
                 saveFileDialog.DefaultExt = "BSR";
                 saveFileDialog.AddExtension = true;
                 saveFileDialog.FileName = $"{timestamp}.BSR";
@@ -38,8 +38,8 @@ namespace BetterStepsRecorder
 
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
             {
-                openFileDialog.Filter = "Better Step Recorder Files|*.BSR";
-                openFileDialog.Title = "Open Better Step Recorder File";
+                openFileDialog.Filter = "Better-Steps-Recorder-Dateien (*.BSR)|*.BSR";
+                openFileDialog.Title = "Better-Steps-Recorder-Datei öffnen";
                 openFileDialog.DefaultExt = "BSR";
                 openFileDialog.AddExtension = true;
 
@@ -57,8 +57,8 @@ namespace BetterStepsRecorder
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
                 string timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
-                saveFileDialog.Filter = "BSR Files|*.BSR";
-                saveFileDialog.Title = "Save As";
+                saveFileDialog.Filter = "BSR-Dateien (*.BSR)|*.BSR";
+                saveFileDialog.Title = "Speichern unter";
                 saveFileDialog.DefaultExt = "BSR";
                 saveFileDialog.AddExtension = true;
                 saveFileDialog.FileName = $"{timestamp}.BSR";
@@ -70,7 +70,7 @@ namespace BetterStepsRecorder
                     // Assume zipHandler is an instance of ZipFileHandler
                     Program.SaveRecordEventsToNewFile(newZipFilePath);
                     //MessageBox.Show("File saved successfully.", "Save As", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    StatusManager.ShowSuccess("File saved successfully");
+                    StatusManager.ShowSuccess("Datei erfolgreich gespeichert");
                 }
             }
         }

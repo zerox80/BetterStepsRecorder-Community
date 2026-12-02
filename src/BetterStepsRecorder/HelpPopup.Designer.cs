@@ -43,7 +43,7 @@
             label1.Name = "label1";
             label1.Size = new Size(431, 60);
             label1.TabIndex = 1;
-            label1.Text = "Welcome to the Better Steps Recorder help menu.\r\nThis tool helps you record steps and take screenshots efficiently.\r\nFor more details and instructions, visit our GitHub repository.";
+            label1.Text = "Willkommen in der Hilfe des Better Steps Recorder.\r\nDas Programm zeichnet Arbeitsschritte samt Screenshots auf.\r\nWeitere Informationen und Anleitungen gibt es auf GitHub.";
             // 
             // linkLabel1
             // 
@@ -92,7 +92,7 @@
             MinimizeBox = false;
             Name = "HelpPopup";
             ShowIcon = false;
-            Text = "Help";
+            Text = "Hilfe";
             TopMost = true;
             Load += HelpPopup_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();

@@ -37,7 +37,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblNote.Name = "lblNote";
             lblNote.Size = new System.Drawing.Size(450, 46);
             lblNote.TabIndex = 0;
-            lblNote.Text = "Choose which metadata to include in the RTF export.\r\nThe step description and screenshot are always included.";
+            lblNote.Text = "Welche Angaben sollen im RTF-Export erscheinen?\r\nBeschreibung und Screenshot sind immer enthalten.";
             
             lblHeader.AutoSize = true;
             lblHeader.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
@@ -45,14 +45,14 @@ namespace BetterStepsRecorder.UI.Settings
             lblHeader.Name = "lblHeader";
             lblHeader.Size = new System.Drawing.Size(53, 19);
             lblHeader.TabIndex = 1;
-            lblHeader.Text = "Header";
+            lblHeader.Text = "Kopfbereich";
             
             chkSummary.AutoSize = true;
             chkSummary.Location = new System.Drawing.Point(20, 95);
             chkSummary.Name = "chkSummary";
             chkSummary.Size = new System.Drawing.Size(343, 24);
             chkSummary.TabIndex = 2;
-            chkSummary.Text = "Summary bar (Steps / Start / End / Duration)";
+            chkSummary.Text = "Zusammenfassung (Schritte / Beginn / Ende / Dauer)";
             chkSummary.UseVisualStyleBackColor = true;
             
             chkGeneratedDate.AutoSize = true;
@@ -60,7 +60,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkGeneratedDate.Name = "chkGeneratedDate";
             chkGeneratedDate.Size = new System.Drawing.Size(137, 24);
             chkGeneratedDate.TabIndex = 3;
-            chkGeneratedDate.Text = "Generated date";
+            chkGeneratedDate.Text = "Erstellungsdatum";
             chkGeneratedDate.UseVisualStyleBackColor = true;
             
             lblPerStep.AutoSize = true;
@@ -69,14 +69,14 @@ namespace BetterStepsRecorder.UI.Settings
             lblPerStep.Name = "lblPerStep";
             lblPerStep.Size = new System.Drawing.Size(65, 19);
             lblPerStep.TabIndex = 4;
-            lblPerStep.Text = "Per-Step";
+            lblPerStep.Text = "Pro Schritt";
             
             chkStepTimestamps.AutoSize = true;
             chkStepTimestamps.Location = new System.Drawing.Point(20, 180);
             chkStepTimestamps.Name = "chkStepTimestamps";
             chkStepTimestamps.Size = new System.Drawing.Size(147, 24);
             chkStepTimestamps.TabIndex = 5;
-            chkStepTimestamps.Text = "Step timestamps";
+            chkStepTimestamps.Text = "Uhrzeit der Schritte";
             chkStepTimestamps.UseVisualStyleBackColor = true;
             
             lblDetailStrip.AutoSize = true;
@@ -85,14 +85,14 @@ namespace BetterStepsRecorder.UI.Settings
             lblDetailStrip.Name = "lblDetailStrip";
             lblDetailStrip.Size = new System.Drawing.Size(83, 19);
             lblDetailStrip.TabIndex = 6;
-            lblDetailStrip.Text = "Detail Strip";
+            lblDetailStrip.Text = "Detailangaben";
             
             chkAction.AutoSize = true;
             chkAction.Location = new System.Drawing.Point(20, 241);
             chkAction.Name = "chkAction";
             chkAction.Size = new System.Drawing.Size(75, 24);
             chkAction.TabIndex = 7;
-            chkAction.Text = "Action";
+            chkAction.Text = "Aktion";
             chkAction.UseVisualStyleBackColor = true;
             
             chkApplication.AutoSize = true;
@@ -100,7 +100,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkApplication.Name = "chkApplication";
             chkApplication.Size = new System.Drawing.Size(110, 24);
             chkApplication.TabIndex = 8;
-            chkApplication.Text = "Application";
+            chkApplication.Text = "Anwendung";
             chkApplication.UseVisualStyleBackColor = true;
             
             chkWindow.AutoSize = true;
@@ -108,7 +108,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkWindow.Name = "chkWindow";
             chkWindow.Size = new System.Drawing.Size(87, 24);
             chkWindow.TabIndex = 9;
-            chkWindow.Text = "Window";
+            chkWindow.Text = "Fenster";
             chkWindow.UseVisualStyleBackColor = true;
             
             chkElement.AutoSize = true;
@@ -124,7 +124,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkElementType.Name = "chkElementType";
             chkElementType.Size = new System.Drawing.Size(121, 24);
             chkElementType.TabIndex = 11;
-            chkElementType.Text = "Element Type";
+            chkElementType.Text = "Elementtyp";
             chkElementType.UseVisualStyleBackColor = true;
             
             chkMousePosition.AutoSize = true;
@@ -132,7 +132,7 @@ namespace BetterStepsRecorder.UI.Settings
             chkMousePosition.Name = "chkMousePosition";
             chkMousePosition.Size = new System.Drawing.Size(133, 24);
             chkMousePosition.TabIndex = 12;
-            chkMousePosition.Text = "Mouse Position";
+            chkMousePosition.Text = "Mausposition";
             chkMousePosition.UseVisualStyleBackColor = true;
             
             AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);

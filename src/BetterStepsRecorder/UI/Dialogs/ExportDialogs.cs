@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
 using BetterStepsRecorder.Exporters;
@@ -8,7 +9,7 @@ using BetterStepsRecorder.UI.Dialogs.Obsidian;
 namespace BetterStepsRecorder.UI.Dialogs
 {
     /// <summary>
-    /// Provides common dialog functionality for all exporters
+    /// Stellt die Dialoge für alle Exportformate bereit
     /// </summary>
     public static class ExportDialogs
     {
@@ -20,18 +21,18 @@ namespace BetterStepsRecorder.UI.Dialogs
         private static extern IntPtr SendMessage(IntPtr hWnd, UInt32 Msg, IntPtr wParam, IntPtr lParam);
 
         /// <summary>
-        /// Shows a save file dialog for RTF export
+        /// Zeigt einen "Speichern unter"-Dialog für das angegebene Format.
         /// </summary>
-        /// <param name="defaultFileName">The default filename to use (without extension)</param>
-        /// <returns>The selected file path, or null if canceled</returns>
-        public static string ShowRtfSaveDialog(string defaultFileName = "Steps Recording")
+        /// <returns>Den gewählten Pfad oder null bei Abbruch</returns>
+        private static string? ShowSaveDialog(string filter, string title, string extension, string defaultFileName)
         {
             using (SaveFileDialog saveDialog = new SaveFileDialog())
             {
-                saveDialog.Filter = "Rich Text Format (*.rtf)|*.rtf";
-                saveDialog.Title = "Save Steps as RTF";
-                saveDialog.DefaultExt = "rtf";
-                saveDialog.FileName = $"{defaultFileName}.rtf";
+                saveDialog.Filter = filter;
+                saveDialog.Title = title;
+                saveDialog.DefaultExt = extension;
+                saveDialog.AddExtension = true;
+                saveDialog.FileName = $"{defaultFileName}.{extension}";
 
                 if (saveDialog.ShowDialog() == DialogResult.OK)
                 {
@@ -41,96 +42,48 @@ namespace BetterStepsRecorder.UI.Dialogs
             }
         }
 
-        /// <summary>
-        /// Shows a save file dialog for HTML export
-        /// </summary>
-        /// <param name="defaultFileName">The default filename to use (without extension)</param>
-        /// <returns>The selected file path, or null if canceled</returns>
-        public static string ShowHtmlSaveDialog(string defaultFileName = "Steps Recording")
-        {
-            using (SaveFileDialog saveDialog = new SaveFileDialog())
-            {
-                saveDialog.Filter = "HTML Files (*.html)|*.html";
-                saveDialog.Title = "Save Steps as HTML";
-                saveDialog.DefaultExt = "html";
-                saveDialog.FileName = $"{defaultFileName}.html";
+        public static string? ShowRtfSaveDialog(string defaultFileName = GermanText.DefaultDocumentName) =>
+            ShowSaveDialog("Rich Text Format (*.rtf)|*.rtf", "Schritte als RTF speichern", "rtf", defaultFileName);
 
-                if (saveDialog.ShowDialog() == DialogResult.OK)
-                {
-                    return saveDialog.FileName;
-                }
-                return null;
-            }
-        }
+        public static string? ShowHtmlSaveDialog(string defaultFileName = GermanText.DefaultDocumentName) =>
+            ShowSaveDialog("HTML-Dateien (*.html)|*.html", "Schritte als HTML speichern", "html", defaultFileName);
+
+        public static string? ShowPdfSaveDialog(string defaultFileName = GermanText.DefaultDocumentName) =>
+            ShowSaveDialog("PDF-Dokument (*.pdf)|*.pdf", "Schritte als PDF speichern", "pdf", defaultFileName);
+
+        public static string? ShowDocxSaveDialog(string defaultFileName = GermanText.DefaultDocumentName) =>
+            ShowSaveDialog("Word-Dokument (*.docx)|*.docx", "Schritte als Word-Dokument speichern", "docx", defaultFileName);
+
+        public static string? ShowMarkdownSaveDialog(string defaultFileName = GermanText.DefaultDocumentName) =>
+            ShowSaveDialog("Markdown-Dateien (*.md)|*.md", "Schritte als Markdown speichern", "md", defaultFileName);
+
+        public static string? ShowOdtSaveDialog(string defaultFileName = GermanText.DefaultDocumentName) =>
+            ShowSaveDialog("OpenDocument-Text (*.odt)|*.odt", "Schritte als ODT speichern", "odt", defaultFileName);
 
         /// <summary>
-        /// Shows a save file dialog for Markdown export
+        /// Zeigt einen Dialog zur Auswahl eines Obsidian-Vaults
         /// </summary>
-        /// <param name="defaultFileName">The default filename to use (without extension)</param>
-        /// <returns>The selected file path, or null if canceled</returns>
-        public static string ShowMarkdownSaveDialog(string defaultFileName = "Steps Recording")
-        {
-            using (SaveFileDialog saveDialog = new SaveFileDialog())
-            {
-                saveDialog.Filter = "Markdown Files (*.md)|*.md";
-                saveDialog.Title = "Save Steps as Markdown";
-                saveDialog.DefaultExt = "md";
-                saveDialog.FileName = $"{defaultFileName}.md";
-
-                if (saveDialog.ShowDialog() == DialogResult.OK)
-                {
-                    return saveDialog.FileName;
-                }
-                return null;
-            }
-        }
-
-        /// <summary>
-        /// Shows a save file dialog for ODT export
-        /// </summary>
-        /// <param name="defaultFileName">The default filename to use (without extension)</param>
-        /// <returns>The selected file path, or null if canceled</returns>
-        public static string ShowOdtSaveDialog(string defaultFileName = "Steps Recording")
-        {
-            using (SaveFileDialog saveDialog = new SaveFileDialog())
-            {
-                saveDialog.Filter = "OpenDocument Text (*.odt)|*.odt";
-                saveDialog.Title = "Save Steps as ODT";
-                saveDialog.DefaultExt = "odt";
-                saveDialog.FileName = $"{defaultFileName}.odt";
-
-                if (saveDialog.ShowDialog() == DialogResult.OK)
-                {
-                    return saveDialog.FileName;
-                }
-                return null;
-            }
-        }
-
-        /// <summary>
-        /// Shows a dialog to select an Obsidian vault folder
-        /// </summary>
-        /// <returns>The selected vault path, or null if canceled</returns>
-        public static string SelectObsidianVault()
+        /// <returns>Den gewählten Vault-Pfad oder null bei Abbruch</returns>
+        public static string? SelectObsidianVault()
         {
             using (FolderBrowserDialog folderDialog = new FolderBrowserDialog())
             {
-                folderDialog.Description = "Select Obsidian Vault Folder";
+                folderDialog.Description = "Obsidian-Vault-Ordner auswählen";
                 folderDialog.UseDescriptionForTitle = true;
                 folderDialog.ShowNewFolderButton = false;
 
                 if (folderDialog.ShowDialog() == DialogResult.OK)
                 {
                     string vaultPath = folderDialog.SelectedPath;
-                    
-                    // Validate that this is an Obsidian vault
+
+                    // Prüfen, ob es sich um einen Obsidian-Vault handelt
                     if (!Directory.Exists(Path.Combine(vaultPath, ".obsidian")))
                     {
-                        MessageBox.Show("The selected folder is not a valid Obsidian vault. Please select a folder containing a .obsidian directory.", 
-                            "Invalid Obsidian Vault", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Der gewählte Ordner ist kein gültiger Obsidian-Vault. Bitte einen Ordner wählen, der ein .obsidian-Verzeichnis enthält.",
+                            "Ungültiger Obsidian-Vault", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return null;
                     }
-                    
+
                     return vaultPath;
                 }
                 return null;
@@ -138,19 +91,17 @@ namespace BetterStepsRecorder.UI.Dialogs
         }
 
         /// <summary>
-        /// Shows a dialog to select a subfolder within the Obsidian vault
-        /// This restricts browsing to within the vault only
+        /// Zeigt einen Dialog zur Auswahl eines Unterordners im Obsidian-Vault
+        /// (Navigation ist auf den Vault beschränkt)
         /// </summary>
-        /// <param name="vaultPath">The root path of the Obsidian vault</param>
-        /// <returns>The selected subfolder path relative to the vault, or empty string if root selected</returns>
+        /// <param name="vaultPath">Stammverzeichnis des Obsidian-Vaults</param>
+        /// <returns>Den Unterordner relativ zum Vault oder einen leeren String für das Stammverzeichnis</returns>
         public static string SelectSubfolder(string vaultPath)
         {
-            // Create a custom folder browser that restricts navigation to within the vault
             using (ObsidianExporterRestrictedFolderBrowser restrictedBrowser = new ObsidianExporterRestrictedFolderBrowser(vaultPath))
             {
                 if (restrictedBrowser.ShowDialog() == DialogResult.OK)
                 {
-                    // Return the path relative to the vault
                     string selectedPath = restrictedBrowser.SelectedPath;
                     if (selectedPath.StartsWith(vaultPath))
                     {
@@ -163,48 +114,38 @@ namespace BetterStepsRecorder.UI.Dialogs
         }
 
         /// <summary>
-        /// Prompts the user for a file name
+        /// Fragt den Benutzer nach einem Dateinamen
         /// </summary>
-        /// <param name="defaultName">The default file name to display</param>
-        /// <returns>The file name entered by the user, or null if canceled</returns>
-        public static string PromptForFileName(string defaultName = "BSR Export")
+        public static string PromptForFileName(string defaultName = "BSR-Export")
         {
             return FileNamePrompt.PromptForFileName(defaultName);
         }
 
         /// <summary>
-        /// Handles the complete Obsidian export process including all dialogs
+        /// Kompletter Obsidian-Export inkl. aller Dialoge
         /// </summary>
-        /// <param name="defaultFileName">The default filename to use (without extension)</param>
-        /// <returns>True if export was successful, false otherwise</returns>
-        public static bool HandleObsidianExport(string defaultFileName = "Steps Recording")
+        public static bool HandleObsidianExport(string defaultFileName = GermanText.DefaultDocumentName)
         {
-            // Select Obsidian vault
-            string vaultPath = SelectObsidianVault();
+            string? vaultPath = SelectObsidianVault();
             if (string.IsNullOrEmpty(vaultPath))
                 return false;
 
-            // Select subfolder (optional)
             string subfolderPath = SelectSubfolder(vaultPath);
-            
-            // Prompt for file name
+
             string fileName = PromptForFileName(defaultFileName);
             if (string.IsNullOrEmpty(fileName))
                 return false;
 
-            // Perform the export
             ObsidianExporter exporter = new ObsidianExporter();
             return exporter.ExportToObsidianVault(vaultPath, fileName, subfolderPath);
         }
 
         /// <summary>
-        /// Handles the complete HTML export process including all dialogs
+        /// Kompletter HTML-Export inkl. Dialog; öffnet die Datei anschließend im Browser
         /// </summary>
-        /// <param name="defaultFileName">The default filename to use (without extension)</param>
-        /// <returns>True if export was successful, false otherwise</returns>
-        public static bool HandleHtmlExport(string defaultFileName = "Steps Recording")
+        public static bool HandleHtmlExport(string defaultFileName = GermanText.DefaultDocumentName)
         {
-            string filePath = ShowHtmlSaveDialog(defaultFileName);
+            string? filePath = ShowHtmlSaveDialog(defaultFileName);
             if (string.IsNullOrEmpty(filePath))
                 return false;
 
@@ -212,19 +153,61 @@ namespace BetterStepsRecorder.UI.Dialogs
             bool success = exporter.Export(filePath);
             if (success)
             {
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(filePath) { UseShellExecute = true });
+                OpenFile(filePath);
             }
             return success;
         }
 
         /// <summary>
-        /// Handles the complete RTF export process including all dialogs
+        /// Kompletter PDF-Export (im Stil des HTML-Exports) inkl. Dialog; öffnet das PDF anschließend.
+        /// Läuft im Hintergrund, damit die Oberfläche nicht einfriert.
         /// </summary>
-        /// <param name="defaultFileName">The default filename to use (without extension)</param>
-        /// <returns>True if export was successful, false otherwise</returns>
-        public static bool HandleRtfExport(string defaultFileName = "Steps Recording")
+        public static async Task<bool> HandlePdfExportAsync(string defaultFileName = GermanText.DefaultDocumentName)
         {
-            string filePath = ShowRtfSaveDialog(defaultFileName);
+            string? filePath = ShowPdfSaveDialog(defaultFileName);
+            if (string.IsNullOrEmpty(filePath))
+                return false;
+
+            bool previousWaitCursor = Application.UseWaitCursor;
+            try
+            {
+                Application.UseWaitCursor = true;
+                if (StatusManager.IsInitialized)
+                    StatusManager.ShowMessage("PDF wird erstellt …");
+
+                PdfExporter exporter = new PdfExporter();
+                bool success = await exporter.ExportAsync(filePath);
+                if (success)
+                {
+                    OpenFile(filePath);
+                }
+                return success;
+            }
+            finally
+            {
+                Application.UseWaitCursor = previousWaitCursor;
+            }
+        }
+
+        /// <summary>
+        /// Kompletter Word-Export (DOCX) inkl. Dialog
+        /// </summary>
+        public static bool HandleDocxExport(string defaultFileName = GermanText.DefaultDocumentName)
+        {
+            string? filePath = ShowDocxSaveDialog(defaultFileName);
+            if (string.IsNullOrEmpty(filePath))
+                return false;
+
+            DocxExporter exporter = new DocxExporter();
+            return exporter.Export(filePath);
+        }
+
+        /// <summary>
+        /// Kompletter RTF-Export inkl. Dialog
+        /// </summary>
+        public static bool HandleRtfExport(string defaultFileName = GermanText.DefaultDocumentName)
+        {
+            string? filePath = ShowRtfSaveDialog(defaultFileName);
             if (string.IsNullOrEmpty(filePath))
                 return false;
 
@@ -233,13 +216,11 @@ namespace BetterStepsRecorder.UI.Dialogs
         }
 
         /// <summary>
-        /// Handles the complete ODT export process including all dialogs
+        /// Kompletter ODT-Export inkl. Dialog
         /// </summary>
-        /// <param name="defaultFileName">The default filename to use (without extension)</param>
-        /// <returns>True if export was successful, false otherwise</returns>
-        public static bool HandleOdtExport(string defaultFileName = "Steps Recording")
+        public static bool HandleOdtExport(string defaultFileName = GermanText.DefaultDocumentName)
         {
-            string filePath = ShowOdtSaveDialog(defaultFileName);
+            string? filePath = ShowOdtSaveDialog(defaultFileName);
             if (string.IsNullOrEmpty(filePath))
                 return false;
 
@@ -248,13 +229,11 @@ namespace BetterStepsRecorder.UI.Dialogs
         }
 
         /// <summary>
-        /// Handles the complete Markdown export process including all dialogs
+        /// Kompletter Markdown-Export inkl. Dialog; öffnet die Datei anschließend
         /// </summary>
-        /// <param name="defaultFileName">The default filename to use (without extension)</param>
-        /// <returns>True if export was successful, false otherwise</returns>
-        public static bool HandleMarkdownExport(string defaultFileName = "Steps Recording")
+        public static bool HandleMarkdownExport(string defaultFileName = GermanText.DefaultDocumentName)
         {
-            string filePath = ShowMarkdownSaveDialog(defaultFileName);
+            string? filePath = ShowMarkdownSaveDialog(defaultFileName);
             if (string.IsNullOrEmpty(filePath))
                 return false;
 
@@ -262,9 +241,23 @@ namespace BetterStepsRecorder.UI.Dialogs
             bool success = exporter.Export(filePath);
             if (success)
             {
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(filePath) { UseShellExecute = true });
+                OpenFile(filePath);
             }
             return success;
+        }
+
+        private static void OpenFile(string filePath)
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(filePath) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                // Kein Programm für diesen Dateityp → Export war trotzdem erfolgreich
+                if (StatusManager.IsInitialized)
+                    StatusManager.ShowMessage($"Export gespeichert, konnte aber nicht geöffnet werden: {ex.Message}", true);
+            }
         }
     }
 }

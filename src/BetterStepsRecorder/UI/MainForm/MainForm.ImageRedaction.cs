@@ -326,7 +326,7 @@ namespace BetterStepsRecorder
         {
             using var dlg = new Form
             {
-                Text = "Add Text Label",
+                Text = "Text hinzufügen",
                 Size = new Size(340, 160),
                 FormBorderStyle = FormBorderStyle.FixedDialog,
                 StartPosition = FormStartPosition.CenterParent,
@@ -334,7 +334,7 @@ namespace BetterStepsRecorder
             };
             var tb = new TextBox { Dock = DockStyle.Top, Margin = new Padding(8), Font = new Font("Segoe UI", 11) };
             var ok = new Button { Text = "OK", DialogResult = DialogResult.OK, Dock = DockStyle.Bottom };
-            var cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel, Dock = DockStyle.Bottom };
+            var cancel = new Button { Text = "Abbrechen", DialogResult = DialogResult.Cancel, Dock = DockStyle.Bottom };
             dlg.Controls.AddRange(new Control[] { ok, cancel, tb });
             dlg.AcceptButton = ok;
             dlg.CancelButton = cancel;

@@ -26,7 +26,7 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
         /// <param name="defaultName">The default file name to display</param>
         /// <param name="title">The title of the dialog</param>
         /// <param name="prompt">The prompt text to display</param>
-        public FileNamePrompt(string defaultName = "BSR Export", string title = "Enter File Name", string prompt = "Enter a name for your file (without extension):")
+        public FileNamePrompt(string defaultName = "BSR-Export", string title = "Dateiname eingeben", string prompt = "Name der Datei (ohne Dateiendung):")
         {
             InitializeComponents(defaultName, title, prompt);
         }
@@ -70,7 +70,7 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
 
             cancelButton = new Button()
             {
-                Text = "Cancel",
+                Text = "Abbrechen",
                 Left = 300,
                 Width = 80,
                 Top = 80,
@@ -107,7 +107,7 @@ namespace BetterStepsRecorder.UI.Dialogs.Obsidian
         /// </summary>
         /// <param name="defaultName">The default file name to display</param>
         /// <returns>The file name entered by the user, or null if canceled</returns>
-        public static string PromptForFileName(string defaultName = "BSR Export")
+        public static string PromptForFileName(string defaultName = "BSR-Export")
         {
             using (FileNamePrompt prompt = new FileNamePrompt(defaultName))
             {

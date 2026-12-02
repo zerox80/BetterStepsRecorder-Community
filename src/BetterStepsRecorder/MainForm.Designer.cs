@@ -64,6 +64,8 @@
             exportToRtfToolStripMenuItem = new ToolStripMenuItem();
             exportToHtmlToolStripMenuItem = new ToolStripMenuItem();
             exportToOdtToolStripMenuItem = new ToolStripMenuItem();
+            exportToPdfToolStripMenuItem = new ToolStripMenuItem();
+            exportToDocxToolStripMenuItem = new ToolStripMenuItem();
             exportToMarkdownToolStripMenuItem = new ToolStripMenuItem();
             exportToObsidianVaultToolStripMenuItem = new ToolStripMenuItem();
             ToolStripMenuItem_Recording = new ToolStripMenuItem();
@@ -119,21 +121,21 @@
             // 
             moveUpToolStripMenuItem.Name = "moveUpToolStripMenuItem";
             moveUpToolStripMenuItem.Size = new Size(158, 24);
-            moveUpToolStripMenuItem.Text = "Move Up";
+            moveUpToolStripMenuItem.Text = "Nach oben";
             moveUpToolStripMenuItem.Click += moveUpToolStripMenuItem_Click;
             // 
             // moveDownToolStripMenuItem
             // 
             moveDownToolStripMenuItem.Name = "moveDownToolStripMenuItem";
             moveDownToolStripMenuItem.Size = new Size(158, 24);
-            moveDownToolStripMenuItem.Text = "Move Down";
+            moveDownToolStripMenuItem.Text = "Nach unten";
             moveDownToolStripMenuItem.Click += moveDownToolStripMenuItem_Click;
             // 
             // deleteToolStripMenuItem
             // 
             deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
             deleteToolStripMenuItem.Size = new Size(158, 24);
-            deleteToolStripMenuItem.Text = "Delete";
+            deleteToolStripMenuItem.Text = "Löschen";
             deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
             // 
             // propertyGrid_RecordEvent
@@ -245,8 +247,8 @@
             undoToolStripButton.Enabled = false;
             undoToolStripButton.Name = "undoToolStripButton";
             undoToolStripButton.Size = new Size(66, 24);
-            undoToolStripButton.Text = "↩ Undo";
-            undoToolStripButton.ToolTipText = "Undo last annotation (Ctrl+Z)";
+            undoToolStripButton.Text = "↩ Rückgängig";
+            undoToolStripButton.ToolTipText = "Letzte Markierung rückgängig machen (Strg+Z)";
             undoToolStripButton.Click += undoToolStripButton_Click;
             // 
             // toolStripSeparator2
@@ -259,8 +261,8 @@
             blurRegionToolStripButton.CheckOnClick = true;
             blurRegionToolStripButton.Name = "blurRegionToolStripButton";
             blurRegionToolStripButton.Size = new Size(39, 24);
-            blurRegionToolStripButton.Text = "Blur";
-            blurRegionToolStripButton.ToolTipText = "Draw a rectangle to blur/redact sensitive info";
+            blurRegionToolStripButton.Text = "Unkenntlich";
+            blurRegionToolStripButton.ToolTipText = "Rechteck ziehen, um vertrauliche Inhalte unkenntlich zu machen";
             blurRegionToolStripButton.Click += blurRegionToolStripButton_Click;
             // 
             // highlightToolStripButton
@@ -268,8 +270,8 @@
             highlightToolStripButton.CheckOnClick = true;
             highlightToolStripButton.Name = "highlightToolStripButton";
             highlightToolStripButton.Size = new Size(75, 24);
-            highlightToolStripButton.Text = "Highlight";
-            highlightToolStripButton.ToolTipText = "Draw a coloured highlight rectangle";
+            highlightToolStripButton.Text = "Hervorheben";
+            highlightToolStripButton.ToolTipText = "Farbiges Rechteck zum Hervorheben zeichnen";
             highlightToolStripButton.Click += highlightToolStripButton_Click;
             // 
             // highlightColourToolStripButton
@@ -277,7 +279,7 @@
             highlightColourToolStripButton.Name = "highlightColourToolStripButton";
             highlightColourToolStripButton.Size = new Size(34, 24);
             highlightColourToolStripButton.Text = "🎨";
-            highlightColourToolStripButton.ToolTipText = "Pick highlight colour";
+            highlightColourToolStripButton.ToolTipText = "Farbe für Hervorhebung wählen";
             highlightColourToolStripButton.Click += highlightColourToolStripButton_Click;
             // 
             // toolStripSeparator3
@@ -291,7 +293,7 @@
             textLabelToolStripButton.Name = "textLabelToolStripButton";
             textLabelToolStripButton.Size = new Size(40, 24);
             textLabelToolStripButton.Text = "Text";
-            textLabelToolStripButton.ToolTipText = "Click to place a text label on the screenshot";
+            textLabelToolStripButton.ToolTipText = "Klicken, um einen Text auf dem Screenshot zu platzieren";
             textLabelToolStripButton.Click += textLabelToolStripButton_Click;
             // 
             // arrowToolStripButton
@@ -299,8 +301,8 @@
             arrowToolStripButton.CheckOnClick = true;
             arrowToolStripButton.Name = "arrowToolStripButton";
             arrowToolStripButton.Size = new Size(53, 24);
-            arrowToolStripButton.Text = "Arrow";
-            arrowToolStripButton.ToolTipText = "Draw an arrow on the screenshot";
+            arrowToolStripButton.Text = "Pfeil";
+            arrowToolStripButton.ToolTipText = "Pfeil auf den Screenshot zeichnen";
             arrowToolStripButton.Click += arrowToolStripButton_Click;
             // 
             // arrowColourToolStripButton
@@ -309,7 +311,7 @@
             arrowColourToolStripButton.Name = "arrowColourToolStripButton";
             arrowColourToolStripButton.Size = new Size(34, 24);
             arrowColourToolStripButton.Text = "🎨";
-            arrowColourToolStripButton.ToolTipText = "Pick arrow colour";
+            arrowColourToolStripButton.ToolTipText = "Pfeilfarbe wählen";
             arrowColourToolStripButton.Click += arrowColourToolStripButton_Click;
             // 
             // toolStripSeparator4
@@ -322,8 +324,8 @@
             cropToolStripButton.CheckOnClick = true;
             cropToolStripButton.Name = "cropToolStripButton";
             cropToolStripButton.Size = new Size(45, 24);
-            cropToolStripButton.Text = "Crop";
-            cropToolStripButton.ToolTipText = "Crop the screenshot to the selected area";
+            cropToolStripButton.Text = "Zuschneiden";
+            cropToolStripButton.ToolTipText = "Screenshot auf den markierten Bereich zuschneiden";
             cropToolStripButton.Click += cropToolStripButton_Click;
             // 
             // richTextBox_stepText
@@ -353,20 +355,20 @@
             fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { newToolStripMenuItem, openToolStripMenuItem, toolStripMenuItem1_SaveAs, toolStripSeparator1, exportToolStripMenuItem });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(44, 24);
-            fileToolStripMenuItem.Text = "File";
+            fileToolStripMenuItem.Text = "Datei";
             // 
             // newToolStripMenuItem
             // 
             newToolStripMenuItem.Name = "newToolStripMenuItem";
             newToolStripMenuItem.Size = new Size(180, 24);
-            newToolStripMenuItem.Text = "New";
+            newToolStripMenuItem.Text = "Neu";
             newToolStripMenuItem.Click += newToolStripMenuItem_Click;
             // 
             // openToolStripMenuItem
             // 
             openToolStripMenuItem.Name = "openToolStripMenuItem";
             openToolStripMenuItem.Size = new Size(180, 24);
-            openToolStripMenuItem.Text = "Open";
+            openToolStripMenuItem.Text = "Öffnen";
             openToolStripMenuItem.Click += openToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1_SaveAs
@@ -374,7 +376,7 @@
             toolStripMenuItem1_SaveAs.Enabled = false;
             toolStripMenuItem1_SaveAs.Name = "toolStripMenuItem1_SaveAs";
             toolStripMenuItem1_SaveAs.Size = new Size(180, 24);
-            toolStripMenuItem1_SaveAs.Text = "Save As";
+            toolStripMenuItem1_SaveAs.Text = "Speichern unter";
             toolStripMenuItem1_SaveAs.Click += toolStripMenuItem1_SaveAs_Click;
             // 
             // toolStripSeparator1
@@ -388,14 +390,14 @@
             exportToolStripMenuItem.Enabled = false;
             exportToolStripMenuItem.Name = "exportToolStripMenuItem";
             exportToolStripMenuItem.Size = new Size(180, 24);
-            exportToolStripMenuItem.Text = "Export";
+            exportToolStripMenuItem.Text = "Exportieren";
             // 
             // exportToFileToolStripMenuItem
             // 
-            exportToFileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { exportToHtmlToolStripMenuItem, exportToMarkdownToolStripMenuItem, exportToOdtToolStripMenuItem, exportToRtfToolStripMenuItem });
+            exportToFileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { exportToPdfToolStripMenuItem, exportToDocxToolStripMenuItem, exportToHtmlToolStripMenuItem, exportToOdtToolStripMenuItem, exportToRtfToolStripMenuItem, exportToMarkdownToolStripMenuItem });
             exportToFileToolStripMenuItem.Name = "exportToFileToolStripMenuItem";
             exportToFileToolStripMenuItem.Size = new Size(194, 24);
-            exportToFileToolStripMenuItem.Text = "To File";
+            exportToFileToolStripMenuItem.Text = "Als Datei";
             // 
             // exportToRtfToolStripMenuItem
             // 
@@ -415,8 +417,22 @@
             // 
             exportToOdtToolStripMenuItem.Name = "exportToOdtToolStripMenuItem";
             exportToOdtToolStripMenuItem.Size = new Size(180, 24);
-            exportToOdtToolStripMenuItem.Text = "ODT";
+            exportToOdtToolStripMenuItem.Text = "ODT (LibreOffice)";
             exportToOdtToolStripMenuItem.Click += exportToOdtToolStripMenuItem_Click;
+            // 
+            // exportToPdfToolStripMenuItem
+            // 
+            exportToPdfToolStripMenuItem.Name = "exportToPdfToolStripMenuItem";
+            exportToPdfToolStripMenuItem.Size = new Size(180, 24);
+            exportToPdfToolStripMenuItem.Text = "PDF";
+            exportToPdfToolStripMenuItem.Click += exportToPdfToolStripMenuItem_Click;
+            // 
+            // exportToDocxToolStripMenuItem
+            // 
+            exportToDocxToolStripMenuItem.Name = "exportToDocxToolStripMenuItem";
+            exportToDocxToolStripMenuItem.Size = new Size(180, 24);
+            exportToDocxToolStripMenuItem.Text = "Word (DOCX)";
+            exportToDocxToolStripMenuItem.Click += exportToDocxToolStripMenuItem_Click;
             // 
             // exportToMarkdownToolStripMenuItem
             // 
@@ -429,7 +445,7 @@
             // 
             exportToObsidianVaultToolStripMenuItem.Name = "exportToObsidianVaultToolStripMenuItem";
             exportToObsidianVaultToolStripMenuItem.Size = new Size(194, 24);
-            exportToObsidianVaultToolStripMenuItem.Text = "To Obsidian Vault";
+            exportToObsidianVaultToolStripMenuItem.Text = "In Obsidian-Vault";
             exportToObsidianVaultToolStripMenuItem.Click += exportToObsidianVaultToolStripMenuItem_Click;
             // 
             // ToolStripMenuItem_Recording
@@ -440,21 +456,21 @@
             ToolStripMenuItem_Recording.Name = "ToolStripMenuItem_Recording";
             ToolStripMenuItem_Recording.RightToLeft = RightToLeft.No;
             ToolStripMenuItem_Recording.Size = new Size(140, 24);
-            ToolStripMenuItem_Recording.Text = "Start Recording";
+            ToolStripMenuItem_Recording.Text = "Aufnahme starten";
             ToolStripMenuItem_Recording.Click += ToolStripMenuItem_Recording_Click;
             // 
             // settingsToolStripMenuItem
             // 
             settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             settingsToolStripMenuItem.Size = new Size(74, 24);
-            settingsToolStripMenuItem.Text = "Settings";
+            settingsToolStripMenuItem.Text = "Einstellungen";
             settingsToolStripMenuItem.Click += settingsToolStripMenuItem_Click;
             // 
             // helpToolStripMenuItem
             // 
             helpToolStripMenuItem.Name = "helpToolStripMenuItem";
             helpToolStripMenuItem.Size = new Size(53, 24);
-            helpToolStripMenuItem.Text = "Help";
+            helpToolStripMenuItem.Text = "Hilfe";
             helpToolStripMenuItem.Click += helpToolStripMenuItem_Click;
             // 
             // notifyIcon
@@ -475,14 +491,14 @@
             // 
             restoreToolStripMenuItem.Name = "restoreToolStripMenuItem";
             restoreToolStripMenuItem.Size = new Size(120, 24);
-            restoreToolStripMenuItem.Text = "Restore";
+            restoreToolStripMenuItem.Text = "Wiederherstellen";
             restoreToolStripMenuItem.Click += restoreToolStripMenuItem_Click;
             // 
             // exitToolStripMenuItem
             // 
             exitToolStripMenuItem.Name = "exitToolStripMenuItem";
             exitToolStripMenuItem.Size = new Size(120, 24);
-            exitToolStripMenuItem.Text = "Exit";
+            exitToolStripMenuItem.Text = "Beenden";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
             // 
             // MainForm
@@ -542,6 +558,8 @@
         private ToolStripMenuItem exportToRtfToolStripMenuItem;
         private ToolStripMenuItem exportToHtmlToolStripMenuItem;
         private ToolStripMenuItem exportToOdtToolStripMenuItem;
+        private ToolStripMenuItem exportToPdfToolStripMenuItem;
+        private ToolStripMenuItem exportToDocxToolStripMenuItem;
         private ToolStripMenuItem exportToMarkdownToolStripMenuItem;
         private ContextMenuStrip contextMenu_ListBox_Events;
         private ToolStripMenuItem moveUpToolStripMenuItem;

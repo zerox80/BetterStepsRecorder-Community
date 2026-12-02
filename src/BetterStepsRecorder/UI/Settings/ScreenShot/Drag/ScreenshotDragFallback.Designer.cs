@@ -41,7 +41,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblNote.Name = "lblNote";
             lblNote.Size = new Size(400, 20);
             lblNote.TabIndex = 0;
-            lblNote.Text = "Choose the fallback mode when a drag spans multiple windows:";
+            lblNote.Text = "Ersatzmodus, wenn beim Ziehen mehrere Fenster betroffen sind:";
             // 
             // lblFallback
             // 
@@ -50,7 +50,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblFallback.Name = "lblFallback";
             lblFallback.Size = new Size(105, 20);
             lblFallback.TabIndex = 1;
-            lblFallback.Text = "Fallback mode:";
+            lblFallback.Text = "Ersatzmodus:";
             // 
             // cmbFallbackMode
             // 

@@ -21,8 +21,8 @@ namespace BetterStepsRecorder
                 return fileName;
             }
             
-            // Default if no file is loaded
-            return "Steps Recording";
+            // Standardname, wenn keine Datei geladen ist
+            return GermanText.DefaultDocumentName;
         }
 
         /// <summary>
@@ -53,6 +53,36 @@ namespace BetterStepsRecorder
             Program.SaveRecordEvents();
             // Use the new HtmlExporter class through the ExportDialogs helper with default filename
             ExportDialogs.HandleHtmlExport(GetDefaultExportFileName());
+        }
+
+        /// <summary>
+        /// Export als PDF (im Stil des HTML-Exports, inkl. Screenshots)
+        /// </summary>
+        private async void exportToPdfToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Program.SaveRecordEvents();
+            exportToPdfToolStripMenuItem.Enabled = false;
+            try
+            {
+                await ExportDialogs.HandlePdfExportAsync(GetDefaultExportFileName());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Fehler beim PDF-Export: {ex.Message}", "Exportfehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                exportToPdfToolStripMenuItem.Enabled = true;
+            }
+        }
+
+        /// <summary>
+        /// Export als Word-Dokument (DOCX, inkl. Screenshots)
+        /// </summary>
+        private void exportToDocxToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Program.SaveRecordEvents();
+            ExportDialogs.HandleDocxExport(GetDefaultExportFileName());
         }
 
         /// <summary>

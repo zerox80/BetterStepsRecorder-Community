@@ -12,14 +12,7 @@ namespace BetterStepsRecorder.Exporters
     /// </summary>
     public class RtfExporter : ExporterBase
     {
-        private static string FormatDuration(TimeSpan ts)
-        {
-            if (ts.TotalHours >= 1)
-                return $"{(int)ts.TotalHours}h {ts.Minutes:D2}m {ts.Seconds:D2}s";
-            if (ts.TotalMinutes >= 1)
-                return $"{ts.Minutes}m {ts.Seconds:D2}s";
-            return $"{ts.Seconds}s";
-        }
+        private static string FormatDuration(TimeSpan ts) => GermanText.FormatDuration(ts);
 
         /// <summary>
         /// Exports the current steps recording to RTF format
@@ -45,7 +38,7 @@ namespace BetterStepsRecorder.Exporters
                 string title = Path.GetFileNameWithoutExtension(filePath);
 
                 int totalSteps = Program._recordEvents.Count;
-                string generated = DateTime.Now.ToString("dd MMM yyyy, HH:mm");
+                string generated = GermanText.FormatDateTime(DateTime.Now);
 
                 // Compute recording start/end/duration from event timestamps
                 DateTime? recordingStart = totalSteps > 0 ? Program._recordEvents[0].CreationTime : (DateTime?)null;
@@ -54,7 +47,7 @@ namespace BetterStepsRecorder.Exporters
                     ? recordingEnd.Value - recordingStart.Value
                     : TimeSpan.Zero;
 
-                string startStr = recordingStart?.ToString("dd MMM yyyy, HH:mm:ss") ?? "—";
+                string startStr = recordingStart.HasValue ? GermanText.FormatDateTimeWithSeconds(recordingStart.Value) : "—";
                 string endStr = recordingEnd?.ToString("HH:mm:ss") ?? "—";
                 string durationStr = totalSteps > 1 ? FormatDuration(totalDuration) : "—";
 
@@ -81,7 +74,7 @@ namespace BetterStepsRecorder.Exporters
                     {
                         rtfBox.SelectionFont = fontMeta;
                         rtfBox.SelectionColor = Color.Gray;
-                        rtfBox.AppendText($"Generated {generated}\n");
+                        rtfBox.AppendText($"Erstellt am {generated}\n");
                         rtfBox.SelectionColor = rtfBox.ForeColor;
                     }
 
@@ -91,12 +84,12 @@ namespace BetterStepsRecorder.Exporters
                     if (cfg.ShowSummary)
                     {
                         rtfBox.SelectionFont = fontDetailLabel;
-                        rtfBox.AppendText("Summary\n");
+                        rtfBox.AppendText("Zusammenfassung\n");
                         rtfBox.SelectionFont = fontDetail;
-                        rtfBox.AppendText($"Steps: {totalSteps}\n");
-                        rtfBox.AppendText($"Started: {startStr}\n");
-                        rtfBox.AppendText($"Finished: {endStr}\n");
-                        rtfBox.AppendText($"Duration: {durationStr}\n");
+                        rtfBox.AppendText($"Schritte: {totalSteps}\n");
+                        rtfBox.AppendText($"Beginn: {startStr}\n");
+                        rtfBox.AppendText($"Ende: {endStr}\n");
+                        rtfBox.AppendText($"Gesamtdauer: {durationStr}\n");
                         rtfBox.AppendText("\n");
                     }
 
@@ -106,7 +99,7 @@ namespace BetterStepsRecorder.Exporters
                     {
                         // Add step header
                         rtfBox.SelectionFont = fontStep;
-                        rtfBox.AppendText($"Step {recordEvent.Step}: {recordEvent._StepText}\n");
+                        rtfBox.AppendText($"Schritt {recordEvent.Step}: {recordEvent._StepText}\n");
 
                         // Add timestamp
                         if (cfg.ShowStepTimestamps)
@@ -135,21 +128,21 @@ namespace BetterStepsRecorder.Exporters
                             if (cfg.ShowAction && !string.IsNullOrWhiteSpace(recordEvent.EventType))
                             {
                                 rtfBox.SelectionFont = fontDetailLabel;
-                                rtfBox.AppendText("Action: ");
+                                rtfBox.AppendText("Aktion: ");
                                 rtfBox.SelectionFont = fontDetail;
-                                rtfBox.AppendText($"{recordEvent.EventType}\n");
+                                rtfBox.AppendText($"{GermanText.ActionName(recordEvent.EventType)}\n");
                             }
                             if (cfg.ShowApplication && !string.IsNullOrWhiteSpace(recordEvent.ApplicationName))
                             {
                                 rtfBox.SelectionFont = fontDetailLabel;
-                                rtfBox.AppendText("Application: ");
+                                rtfBox.AppendText("Anwendung: ");
                                 rtfBox.SelectionFont = fontDetail;
                                 rtfBox.AppendText($"{recordEvent.ApplicationName}\n");
                             }
                             if (cfg.ShowWindow && !string.IsNullOrWhiteSpace(recordEvent.WindowTitle))
                             {
                                 rtfBox.SelectionFont = fontDetailLabel;
-                                rtfBox.AppendText("Window: ");
+                                rtfBox.AppendText("Fenster: ");
                                 rtfBox.SelectionFont = fontDetail;
                                 rtfBox.AppendText($"{recordEvent.WindowTitle}\n");
                             }
@@ -163,14 +156,14 @@ namespace BetterStepsRecorder.Exporters
                             if (cfg.ShowElementType && !string.IsNullOrWhiteSpace(recordEvent.ElementType))
                             {
                                 rtfBox.SelectionFont = fontDetailLabel;
-                                rtfBox.AppendText("Element Type: ");
+                                rtfBox.AppendText("Elementtyp: ");
                                 rtfBox.SelectionFont = fontDetail;
-                                rtfBox.AppendText($"{recordEvent.ElementType}\n");
+                                rtfBox.AppendText($"{GermanText.ControlTypeName(recordEvent.ElementType)}\n");
                             }
                             if (cfg.ShowMousePosition && (recordEvent.MouseCoordinates.X != 0 || recordEvent.MouseCoordinates.Y != 0))
                             {
                                 rtfBox.SelectionFont = fontDetailLabel;
-                                rtfBox.AppendText("Mouse Position: ");
+                                rtfBox.AppendText("Mausposition: ");
                                 rtfBox.SelectionFont = fontDetail;
                                 rtfBox.AppendText($"{recordEvent.MouseCoordinates.X}, {recordEvent.MouseCoordinates.Y}\n");
                             }
@@ -201,7 +194,7 @@ namespace BetterStepsRecorder.Exporters
                     rtfBox.SelectionAlignment = HorizontalAlignment.Center;
                     rtfBox.AppendText("\n");
                     rtfBox.SelectionFont = fontFooter;
-                    rtfBox.AppendText("Generated with ");
+                    rtfBox.AppendText("Erstellt mit ");
 
                     // Add the hyperlink text
                     rtfBox.SelectionColor = Color.Blue;
@@ -222,7 +215,7 @@ namespace BetterStepsRecorder.Exporters
             }
             catch (Exception ex)
             {
-                ShowExportError("Error exporting to RTF", ex);
+                ShowExportError("Fehler beim RTF-Export", ex);
                 return false;
             }
         }

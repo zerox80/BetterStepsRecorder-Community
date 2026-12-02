@@ -42,7 +42,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblNote.Name = "lblNote";
             lblNote.Size = new Size(450, 32);
             lblNote.TabIndex = 0;
-            lblNote.Text = "Choose the color for click indicators on captured screenshots:";
+            lblNote.Text = "Farbe der Klickmarkierung auf den Screenshots:";
             // 
             // lblCurrentColor
             // 
@@ -51,7 +51,7 @@ namespace BetterStepsRecorder.UI.Settings
             lblCurrentColor.Name = "lblCurrentColor";
             lblCurrentColor.Size = new Size(99, 20);
             lblCurrentColor.TabIndex = 1;
-            lblCurrentColor.Text = "Current Color:";
+            lblCurrentColor.Text = "Aktuelle Farbe:";
             // 
             // panelColorPreview
             // 
@@ -76,7 +76,7 @@ namespace BetterStepsRecorder.UI.Settings
             btnChooseColor.Name = "btnChooseColor";
             btnChooseColor.Size = new Size(120, 30);
             btnChooseColor.TabIndex = 4;
-            btnChooseColor.Text = "Choose Color...";
+            btnChooseColor.Text = "Farbe wählen …";
             btnChooseColor.UseVisualStyleBackColor = true;
             btnChooseColor.Click += btnChooseColor_Click;
             // 
