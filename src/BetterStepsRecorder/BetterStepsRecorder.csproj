@@ -8,7 +8,11 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>stepsrecorder_r2p_icon.ico</ApplicationIcon>
-	<Version>2026.3.29.2040</Version>
+	<Version>2026.12.2.0</Version>
+    <Product>Better Steps Recorder</Product>
+    <Description>Schrittaufzeichnung mit Screenshots</Description>
+    <!-- Nur deutsche Ressourcen der .NET-Laufzeit mitliefern (WinForms-Standardtexte auf Deutsch) -->
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,12 +26,6 @@
   <ItemGroup>
     <PackageReference Include="FlaUI.Core" Version="5.0.0" />
     <PackageReference Include="FlaUI.UIA3" Version="5.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="WindowsBase">
-      <HintPath>C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.6\ref\net8.0\WindowsBase.dll</HintPath>
-    </Reference>
   </ItemGroup>
 
   <ItemGroup>

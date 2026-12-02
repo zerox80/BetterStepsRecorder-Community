@@ -2,13 +2,41 @@
 The "Better Steps Recorder" is a modern alternative to the now-deprecated PSR.exe tool, offering enhanced functionality and ease of use. Designed to document user actions with precision, this application captures screenshots and metadata of every step, making it ideal for troubleshooting, tutorials, and documentation. Unlike PSR.exe, "Better Steps Recorder" saves changes in real-time to prevent data loss, ensuring that all information is securely preserved as you work.
 
 ```diff
-! Requires dotnet 10 (it will prompt for download)
+! The installer includes everything needed – no separate .NET installation required.
 
 - Advance Anti-Virus such as Crowd Strike may mark this application as suspicious.
 - This is because it records user click data.
 - Feel free to view and build from source if you have any cyber concerns.
 
 ```
+
+## Installation (Deutsch)
+
+1. `BetterStepsRecorder-Setup-<Version>.exe` herunterladen (unter **Releases** bzw. **Actions → Installer bauen → Artifacts**).
+2. Ausführen und wählen: **Nur für mich** (keine Administratorrechte nötig) oder **Für alle Benutzer**.
+3. Fertig – Startmenü-Eintrag, optional Desktop-Verknüpfung, und `.BSR`-Aufnahmen öffnen sich per Doppelklick.
+
+Der Installer passt sich automatisch an den hellen bzw. dunklen Modus von Windows an, bringt die .NET-Laufzeit mit,
+schließt eine laufende Instanz vor Updates selbst und kann beim Deinstallieren auf Wunsch auch die Einstellungen entfernen.
+Gespeicherte Aufnahmen (`.BSR`) werden nie gelöscht. Zusätzlich gibt es eine **portable ZIP-Version** ohne Installation.
+
+Unbeaufsichtigte Installation (z. B. per Softwareverteilung):
+
+```
+BetterStepsRecorder-Setup-<Version>.exe /VERYSILENT /ALLUSERS /NORESTART
+BetterStepsRecorder-Setup-<Version>.exe /VERYSILENT /CURRENTUSER /TASKS="desktopicon,fileassoc"
+```
+
+Installer selbst bauen (Windows, .NET 10 SDK):
+
+```
+powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1
+```
+
+Das Skript lädt Inno Setup 7 automatisch (mit Prüfsumme) und legt Installer und ZIP in `installer\output` ab.
+Bei jedem Push baut GitHub Actions den Installer, testet ihn auf Windows (Installation, Dateizuordnung,
+Programmstart, Deinstallation) und stellt ihn als Download bereit. Ein Tag wie `v2026.12.2` erzeugt ein Release.
+
 ## Features
 - Recorded Events
   - Left Click
