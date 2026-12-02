@@ -34,8 +34,11 @@ powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1
 ```
 
 Das Skript lädt Inno Setup 7 automatisch (mit Prüfsumme) und legt Installer und ZIP in `installer\output` ab.
-Bei jedem Push baut GitHub Actions den Installer, testet ihn auf Windows (Installation, Dateizuordnung,
-Programmstart, Deinstallation) und stellt ihn als Download bereit. Ein Tag wie `v2026.12.2` erzeugt ein Release.
+
+Oder ohne eigenen Windows-PC über GitHub: **Actions → „Installer bauen“ → „Run workflow“**. Der Workflow läuft nur
+bei manuellem Start, baut den Installer, testet ihn auf Windows (Installation, Dateizuordnung, Programmstart,
+Deinstallation) und stellt ihn unter „Artifacts“ zum Download bereit. Mit dem Häkchen „Release erstellen“
+wird zusätzlich ein GitHub-Release `v<Version>` angelegt.
 
 ## Features
 - Recorded Events
