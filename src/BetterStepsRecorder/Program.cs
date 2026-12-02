@@ -38,7 +38,7 @@ namespace BetterStepsRecorder
             "BetterStepsRecorder", "spool", Guid.NewGuid().ToString("N"));
 
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
             ApplicationConfiguration.Initialize();
 
@@ -52,6 +52,11 @@ namespace BetterStepsRecorder
             CleanOldSpoolSessions();
 
             _form1Instance = new MainForm();
+
+            // Beim Doppelklick auf eine .BSR-Datei übergibt Windows deren Pfad als Argument
+            string? startupFile = Array.Find(args, a => !string.IsNullOrWhiteSpace(a) && !a.StartsWith("-") && !a.StartsWith("/"));
+            if (startupFile != null)
+                _form1Instance.OpenRecordingOnStartup(startupFile);
 
             Application.Run(_form1Instance);
 

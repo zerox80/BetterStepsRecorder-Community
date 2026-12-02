@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Windows.Forms;
+using BetterStepsRecorder.UI;
 
 namespace BetterStepsRecorder
 {
@@ -47,15 +49,46 @@ namespace BetterStepsRecorder
             string zipFilePath = FileDialogHelper.ShowOpenFileDialog();
             if (zipFilePath != null && zipFilePath != "")
             {
-                propertyGrid_RecordEvent.SelectedObject = null;
-                pictureBox1.Image?.Dispose();
-                pictureBox1.Image = null;
-                richTextBox_stepText.Text = null;
-                EnableRecording();
-                Program.zip = new ZipFileHandler(zipFilePath);
-                Program.LoadRecordEventsFromFile(zipFilePath);
-                EnableDisable_exportToolStripMenuItem();
+                OpenRecordingFile(zipFilePath);
             }
+        }
+
+        /// <summary>
+        /// Öffnet eine vorhandene Aufnahme (.BSR) und zeigt ihre Schritte an
+        /// </summary>
+        private void OpenRecordingFile(string zipFilePath)
+        {
+            propertyGrid_RecordEvent.SelectedObject = null;
+            pictureBox1.Image?.Dispose();
+            pictureBox1.Image = null;
+            richTextBox_stepText.Text = null;
+            EnableRecording();
+            Program.zip = new ZipFileHandler(zipFilePath);
+            Program.LoadRecordEventsFromFile(zipFilePath);
+            EnableDisable_exportToolStripMenuItem();
+        }
+
+        /// <summary>
+        /// Merkt sich eine beim Programmstart übergebene Datei (z. B. per Doppelklick auf eine .BSR-Datei)
+        /// und öffnet sie, sobald das Fenster angezeigt wird.
+        /// </summary>
+        public void OpenRecordingOnStartup(string filePath)
+        {
+            string fullPath;
+            try { fullPath = Path.GetFullPath(filePath.Trim('"')); }
+            catch { return; }
+
+            Shown += (_, _) =>
+            {
+                if (!File.Exists(fullPath))
+                {
+                    MessageBox.Show($"Die Datei wurde nicht gefunden:\n{fullPath}", "Datei öffnen",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                OpenRecordingFile(fullPath);
+                StatusManager.ShowMessage($"Geöffnet: {Path.GetFileName(fullPath)}");
+            };
         }
 
         /// <summary>
