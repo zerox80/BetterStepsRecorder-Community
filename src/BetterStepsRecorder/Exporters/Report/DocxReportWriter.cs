@@ -33,6 +33,10 @@ namespace BetterStepsRecorder.Exporters.Report
         private const long EmuPerCm = 360000;
         private const int TwipsPerCm = 567;
 
+        // A4 im Hochformat (Word-Standardmaße in Twips: 21 × 29,7 cm)
+        private const int PageWidthTwips = 11906;
+        private const int PageHeightTwips = 16838;
+
         // Farben wie im HTML-Export
         private const string ColorDark = "1A1A2E";
         private const string ColorAccent = "E94560";
@@ -232,6 +236,11 @@ namespace BetterStepsRecorder.Exporters.Report
         private static void WriteSettings(XmlWriter w)
         {
             w.WriteStartElement("w", "settings", NsW);
+            // In Word in der Seitenlayout-Ansicht (Hochformat-Seiten) öffnen, nicht als Weblayout
+            W(w, "view", "print");
+            w.WriteStartElement("w", "zoom", NsW);
+            w.WriteAttributeString("w", "percent", NsW, "100");
+            w.WriteEndElement();
             W(w, "defaultTabStop", "708");
             w.WriteStartElement("w", "compat", NsW);
             w.WriteStartElement("w", "compatSetting", NsW);
@@ -468,11 +477,13 @@ namespace BetterStepsRecorder.Exporters.Report
             w.WriteEndElement();
             w.WriteEndElement();
 
-            // Seite: A4 hoch, 2 cm Rand
+            // Seite: A4 Hochformat, 2 cm Rand. Die Ausrichtung wird ausdrücklich gesetzt,
+            // damit Word, LibreOffice und Google Docs das Dokument immer hochkant öffnen.
             w.WriteStartElement("w", "sectPr", NsW);
             w.WriteStartElement("w", "pgSz", NsW);
-            w.WriteAttributeString("w", "w", NsW, "11906");
-            w.WriteAttributeString("w", "h", NsW, "16838");
+            w.WriteAttributeString("w", "w", NsW, Num(PageWidthTwips));
+            w.WriteAttributeString("w", "h", NsW, Num(PageHeightTwips));
+            w.WriteAttributeString("w", "orient", NsW, "portrait");
             w.WriteEndElement();
             int margin = (int)Math.Round(ReportLayout.MarginCm * TwipsPerCm);
             w.WriteStartElement("w", "pgMar", NsW);
